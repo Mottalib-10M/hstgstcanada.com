@@ -1,0 +1,49 @@
+---
+/** Méthode : données, formules, contrôles et limites. Chaque chiffre vient de la trousse. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { KIT as K } from '../../lib/kit';
+import { srcLink, table } from '../../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../../lib/seo';
+const lang = 'fr';
+const path = route('method', lang);
+const P = K.P, F = K.fr, Y = K.YEAR;
+const title = `Méthode de calcul des taxes ${Y} : sources et arrondis`;
+const description = `Comment fonctionnent nos calculs de TPS, TVH, TVP et TVQ ${Y} : taux officiels datés, recherche inverse au cent près, arrondis, et ce qui reste estimé.`;
+const s = (k: string, t: string) => srcLink(k, lang, t);
+const rows = K.PROVS.flatMap((p) => K.periods(p).map((x) => [K.prov(p, 'fr'), F.day(x.from), F.r(x.fed), x.prov > 0 ? F.r(x.prov) : 'aucune', F.r(x.fed + x.prov)]));
+const t = (hd: string[], r: Array<Array<string | number>>, c: string, a: Array<'l' | 'r'>) => table(hd, r, c, a, lang);
+const qc = K.add(100, 'QC');
+const back = K.remove(113, 'ON');
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Méthode de calcul', description, path, lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'Méthode de calcul', path }])]} breadcrumbs={[{ label: 'Méthode de calcul' }]}>
+  <article class="prose prose-slate max-w-none">
+    <h1>Méthode de calcul</h1>
+    <p>Chaque calculateur du site tourne dans votre navigateur sur un seul moteur et un seul fichier de paramètres. Chaque taux et chaque seuil de ce fichier porte le lien vers le texte officiel d'où il vient et sa date de lecture ({F.day(P.retrieved_at)} pour cette édition). Rien de ce que vous saisissez ne quitte votre navigateur. Cette page présente les données, les formules, les contrôles et ce qui est volontairement laissé de côté.</p>
+    <h2>Les taux et leurs dates</h2>
+    <p>Les taux de TPS et de TVH viennent de la <Fragment set:html={s('cra_rates', 'page de calcul de l’Agence du revenu du Canada')} />, qui les donne par date depuis le 1<sup>er</sup> avril 2013. La TVQ vient de <Fragment set:html={s('rq_rates', 'Revenu Québec')} />, la TVP de la <Fragment set:html={s('bc_pst', 'Colombie-Britannique')} /> et de la <Fragment set:html={s('sk_pst', 'Saskatchewan')} />, la taxe de détail du <Fragment set:html={s('mb_rst', 'Manitoba')} />. Chaque province a une liste de périodes datées. Le calculateur applique la période choisie et n'en mélange jamais deux.</p>
+    <Fragment set:html={t(['Juridiction', 'En vigueur dès', 'Fédéral', 'Provincial', 'Total'], rows, `Toutes les périodes utilisées par les calculateurs. La première date est le début du tableau de l’agence, le ${F.day(K.periods('ON')[0].from)} ; le taux peut être plus ancien.`, ['l', 'l', 'r', 'r', 'r'])} />
+    <h2>Ajouter les taxes</h2>
+    <p>Les montants sont tenus en cents entiers. Chaque taxe se calcule sur le prix avant taxes et s'arrondit au cent le plus proche, le demi-cent vers le haut, comme le décrit le <Fragment set:html={s('rc4022', 'guide RC4022')} /> de l'agence. La taxe provinciale ne se calcule jamais sur le prix avec TPS. Sur {F.c(100)} au Québec, cela donne {F.c(qc.fedTax)} de TPS et {F.c(qc.provTax)} de TVQ, soit {F.c(qc.total)}.</p>
+    <h2>Enlever les taxes</h2>
+    <p>Le point de départ est le total divisé par un plus le taux : {F.c(113)} en Ontario donnent {F.c(back.pre)}. Le moteur essaie ensuite les prix voisins, cent par cent, et reconstruit la facture pour chacun. Si un prix donne exactement votre total, c'est la réponse. Si aucun ne le donne, ce qui arrive à tout taux puisque le total peut sauter de deux cents quand le prix avance d'un, le calculateur affiche le prix le plus proche et dit que le total ne peut pas être atteint exactement.</p>
+    <h2>Ce que vous avez acheté</h2>
+    <p>Un tableau relie chaque famille d'articles (épicerie, livres imprimés, vêtements d'enfants, repas au restaurant, etc.) à son traitement fédéral et provincial dans chaque juridiction, avec ses seuils. Il ne couvre que les cas courants. Les vraies règles s'étendent sur bien des pages : chaque résultat nomme donc la famille retenue et renvoie à la source. Le calculateur ne remplace pas le bulletin pour un produit à la limite. Pour les livres imprimés, la part fédérale vient de l'<Fragment set:html={s('gi065', 'avis de l’agence sur le remboursement pour livres')} />, daté de 2014 ; la part provinciale de la TVH qui reste due se déduit par soustraction des taux actuels.</p>
+    <h2>Les règles d'entreprise</h2>
+    <p>Le lieu de fourniture suit la <Fragment set:html={s('cra_place', 'page de l’agence')} /> et ses avis sur les biens et les services. Le test du petit fournisseur applique le seuil de {F.m(P.smallSupplier.general)} sur quatre trimestres civils de la <Fragment set:html={s('cra_register', 'page sur l’inscription')} />. La méthode rapide applique les taux de versement du <Fragment set:html={s('rc4058', 'guide RC4058')} /> et, pour le Québec, de la <Fragment set:html={s('rq_quick', 'page de Revenu Québec')} />. Les crédits de taxe suivent les <Fragment set:html={s('cra_itc', 'pages de l’agence')} />. Ces outils donnent des estimations : entreprises associées, usage mixte et secteurs particuliers changent la réponse.</p>
+    <h2>L'habitation neuve</h2>
+    <p>L'outil applique la règle fédérale de 36 % de la TPS ou de la part fédérale de la TVH, jusqu'à {F.m(P.housing.nhrMax)}, réduite entre {F.m(P.housing.nhrFullUpTo)} et {F.m(P.housing.nhrNoneFrom)} (<Fragment set:html={s('rc4028', 'guide RC4028')} />). Le remboursement pour premiers acheteurs va jusqu'à {F.m(P.housing.fthbMax)}, réduit entre {F.m(P.housing.fthbFullUpTo)} et {F.m(P.housing.fthbNoneFrom)} (<Fragment set:html={s('cra_fthb', 'page de l’agence')} />). Les remboursements provinciaux ne sont pas calculés.</p>
+    <h2>Les contrôles avant publication</h2>
+    <p>Le moteur passe des tests automatiques à chaque construction, dont chaque taux de part et d'autre de sa date de changement, un aller-retour dans chaque province et les principaux seuils publiés à la limite, à un cent près. Chaque chiffre du texte vient du même fichier que les calculateurs : le texte et le résultat ne peuvent pas se contredire.</p>
+    <h2>Ce qui reste à confirmer</h2>
+    <ul>
+      <li>Le budget fédéral est annoncé pour le {F.day(P.watch.federal_budget)}. S'il change une règle de la TPS, le tableau des taux et les pages concernées seront mis à jour et datés.</li>
+      <li>Les pages de Revenu Québec refusent la lecture automatique : les chiffres ont été lus à partir de ses pages publiées, par les résultats de recherche, et sont à relire à la main à chaque mise à jour.</li>
+      <li>La réduction du remboursement pour habitations neuves vient du formulaire de l'agence et de la loi fédérale, pas du texte de la page web.</li>
+      <li>Livres imprimés : les avis de l'agence datent de 2014, avant des changements de taux provinciaux.</li>
+      <li>Le Québec n'a pas d'exemption générale de TVQ pour les vêtements d'enfants, ce que nous déduisons de son absence des listes de Revenu Québec et non d'une mention explicite.</li>
+    </ul>
+    <h2>Ce qui est laissé de côté</h2>
+    <p>Les taxes municipales et touristiques, les taxes sur les carburants, le tabac et le carbone, la taxe sur certains biens de luxe, les droits de douane à l'importation, le barème provincial des véhicules au-delà de la règle elle-même, les remboursements provinciaux pour habitations, les allègements des Premières Nations et les règles sectorielles des institutions financières et des organismes de bienfaisance. Votre propre dossier auprès de l'Agence du revenu du Canada, de Revenu Québec ou d'une province prime sur toute estimation donnée ici.</p>
+  </article>
+</PageLayout>

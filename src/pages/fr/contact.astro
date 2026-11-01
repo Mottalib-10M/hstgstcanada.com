@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'fr';
+const path = route('contact', lang);
+const description = "Écrivez à l'éditeur de HST GST Canada au sujet d'un taux de taxe 2026, d'une règle ou d'une source. Par courriel seulement, sans conseil personnel et sans rien à vendre.";
+---
+<PageLayout title="Contacter HST GST Canada 2026 : corrections, sources" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path, lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>Écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Il n'y a ni formulaire, ni téléphone, ni compte : une seule adresse, lue par ceux qui tiennent les calculateurs à jour.</p>
+    <h2>Les messages utiles</h2>
+    <ul>
+      <li>Un taux ou un seuil qui diffère de la publication officielle : indiquez la province, la date et le lien vers la source.</li>
+      <li>Un résultat qui ne correspond pas à votre reçu : dites ce que vous avez saisi et ce que porte le reçu.</li>
+      <li>Un article dont vous lisez le traitement autrement dans un bulletin fédéral ou provincial.</li>
+      <li>Un changement de taux que nous n'avons pas encore saisi.</li>
+    </ul>
+    <h2>Ce à quoi nous ne pouvons pas répondre</h2>
+    <p>Nous ne donnons pas de conseil fiscal ou comptable et ne pouvons pas examiner votre dossier. L'<a href="https://www.canada.ca/fr/agence-revenu.html" rel="noopener">Agence du revenu du Canada</a>, Revenu Québec, le bureau fiscal de votre province ou un comptable le peuvent. La <a href={route('method', lang)}>page de méthode</a> explique tous les calculs.</p>
+    <LegalIdentity lang={lang} />
+  </div>
+</PageLayout>

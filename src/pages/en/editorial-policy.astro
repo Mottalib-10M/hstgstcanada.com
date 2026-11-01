@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, REVIEW_CYCLE_MONTHS } from '../../data/site-config';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy of HST GST Canada 2026: sources and fixes" description="How HST GST Canada writes its 2026 pages: official sources only, every rate drawn from one dated file, pending budget measures labeled, no money from software firms." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy</h1>
+    <h2>What counts as a source</h2>
+    <p>Official texts only: Canada Revenue Agency pages, guides and GST/HST notices, Revenu Québec publications, the tax bulletins of British Columbia, Saskatchewan and Manitoba, and provincial budgets. Sites of accountants, software firms and other calculators can point to a question, never to an answer.</p>
+    <h2>How a figure reaches a page</h2>
+    <p>Each rate and threshold is entered once, in a parameter file, with the link to its source and the date it was read. Pages and calculators read that file; nobody types a figure into a page. When a rate changes, a new dated period is added, and every page follows at the same build.</p>
+    <h2>What is not official yet</h2>
+    <p>A budget measure announced but not in force is dated and described as such, and never built into today's rate. Any figure we could not read on the official source is flagged on the <a href={route('method', lang)}>method page</a>.</p>
+    <h2>Independence</h2>
+    <p>{AUTHOR_NAME} receives nothing from accounting software, payment firms or tax preparers, and the pages carry no affiliate links. The site is not linked to any public body and does not present itself as one.</p>
+    <h2>Review and corrections</h2>
+    <p>Every page is reviewed at least every {REVIEW_CYCLE_MONTHS} months and whenever a rule it relies on changes: in practice after the federal and provincial budgets. A reported error is checked against the source, fixed if confirmed, and the change is dated on the page. Write to the address on the <a href={route('contact', lang)}>contact page</a>.</p>
+  </div>
+</PageLayout>

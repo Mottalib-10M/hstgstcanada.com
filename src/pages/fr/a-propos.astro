@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { srcLink } from '../../lib/helpers';
+import { HOME } from '../../content/home';
+import { KIT as K } from '../../lib/kit';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'fr';
+const path = route('about', lang);
+const Y = K.YEAR;
+const title = `HST GST Canada ${Y} : qui publie ce site, et pourquoi`;
+const description = `HST GST Canada est publié par Radif Partners : les taux de taxes refaits à partir des sources fédérales et provinciales, testés au cent près, sans vente.`;
+const s = (k: string, t: string) => srcLink(k, lang, t);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'À propos', path }])]} breadcrumbs={[{ label: 'À propos' }]}>
+  <article class="prose prose-slate max-w-none">
+    <h1>À propos de HST GST Canada</h1>
+    <p>{AUTHOR_DESC.fr}</p>
+    <h2>Pourquoi ce site existe</h2>
+    <p>Qui doit ajouter ou enlever les taxes trouve beaucoup de calculateurs qui font la même chose : prendre une province, un taux, et multiplier. Cela va bien jusqu'au jour où le reçu porte un manteau d'enfant, où la facture a deux ans, où le client est dans une autre province. Les pages officielles donnent la bonne réponse, mais elles se répartissent entre une agence fédérale et quatre administrations provinciales, dans autant de formats. Ce site les réunit dans un seul tableau, puis vous laisse poser la question que vous vous posez vraiment.</p>
+    <p><strong>{HOME.fr.valeur}</strong></p>
+    <h2>Qui le publie</h2>
+    <p>Le site est publié par {AUTHOR_NAME}, une société qui construit des calculateurs à partir de règles publiques. Ce n'est pas un organisme public et il n'a aucun lien avec l'Agence du revenu du Canada, Revenu Québec, un gouvernement provincial, un logiciel comptable ou un cabinet comptable. Il ne vend rien et ne touche aucune commission.</p>
+    <LegalIdentity lang={lang} />
+    <h2>D'où viennent les chiffres</h2>
+    <p>Taux et règles fédéraux : l'<Fragment set:html={s('cra_rates', 'Agence du revenu du Canada')} />. Québec : <Fragment set:html={s('rq_rates', 'Revenu Québec')} />. Colombie-Britannique, Saskatchewan et Manitoba : les <Fragment set:html={s('bc_pst', 'pages')} /> <Fragment set:html={s('sk_pst', 'de leur')} /> <Fragment set:html={s('mb_rst', 'administration fiscale')} />. La liste des sources figure au bas de chaque page.</p>
+    <h2>Ce que le site ne fait pas</h2>
+    <p>Il ne connaît ni votre dossier, ni vos inscriptions, ni vos factures. Il ne couvre pas chaque article ni chaque règle particulière, et ce n'est pas un conseil fiscal ou comptable. La <a href={route('method', lang)}>page de méthode</a> énumère ce qui est laissé de côté et ce qui reste à confirmer. Pour signaler une erreur, écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </article>
+</PageLayout>

@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, REVIEW_CYCLE_MONTHS } from '../../data/site-config';
+const lang = 'fr';
+---
+<PageLayout title="Politique éditoriale de HST GST Canada 2026 : sources" description="Comment HST GST Canada rédige ses pages 2026 : sources officielles seulement, chaque taux tiré d'un seul fichier daté, mesures de budget signalées, aucun argent de logiciels." lang={lang} noindex={true} breadcrumbs={[{ label: 'Politique éditoriale' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Politique éditoriale</h1>
+    <h2>Ce qui compte comme source</h2>
+    <p>Les textes officiels seulement : pages, guides et avis de l'Agence du revenu du Canada, publications de Revenu Québec, bulletins fiscaux de la Colombie-Britannique, de la Saskatchewan et du Manitoba, budgets provinciaux. Les sites de comptables, de logiciels et d'autres calculateurs peuvent signaler une question, jamais donner une réponse.</p>
+    <h2>Comment un chiffre arrive sur une page</h2>
+    <p>Chaque taux et chaque seuil est saisi une fois, dans un fichier de paramètres, avec le lien vers sa source et sa date de lecture. Les pages et les calculateurs lisent ce fichier ; personne ne tape un chiffre dans une page. Quand un taux change, une nouvelle période datée s'ajoute et toutes les pages suivent à la même construction.</p>
+    <h2>Ce qui n'est pas encore officiel</h2>
+    <p>Une mesure de budget annoncée mais pas en vigueur est datée et décrite comme telle, sans jamais entrer dans le taux du jour. Tout chiffre que nous n'avons pas pu lire sur la source officielle est signalé sur la <a href={route('method', lang)}>page de méthode</a>.</p>
+    <h2>Indépendance</h2>
+    <p>{AUTHOR_NAME} ne reçoit rien des logiciels comptables, des sociétés de paiement ni des préparateurs de déclarations, et les pages ne portent aucun lien d'affiliation. Le site n'est lié à aucun organisme public et ne se présente pas comme tel.</p>
+    <h2>Relecture et corrections</h2>
+    <p>Chaque page est relue au moins tous les {REVIEW_CYCLE_MONTHS} mois et dès qu'une règle dont elle dépend change : en pratique après les budgets fédéral et provinciaux. Une erreur signalée est vérifiée sur la source, corrigée si elle est confirmée, et le changement est daté sur la page. Écrivez à l'adresse de la <a href={route('contact', lang)}>page de contact</a>.</p>
+  </div>
+</PageLayout>

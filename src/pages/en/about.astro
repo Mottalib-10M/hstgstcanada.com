@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { route } from '../../i18n/routes';
+import { AUTHOR_NAME, AUTHOR_DESC, CONTACT_EMAIL } from '../../data/site-config';
+import { srcLink } from '../../lib/helpers';
+import { HOME } from '../../content/home';
+import { KIT as K } from '../../lib/kit';
+import { profilePageSchema, breadcrumbSchema } from '../../lib/seo';
+const lang = 'en';
+const path = route('about', lang);
+const Y = K.YEAR;
+const title = `HST GST Canada ${Y}: who publishes this site and why`;
+const description = `HST GST Canada is published by Radif Partners: sales tax rates rebuilt from federal and provincial sources, tested to the cent, and nothing to sell you.`;
+const s = (k: string, t: string) => srcLink(k, lang, t);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[profilePageSchema({ path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path }])]} breadcrumbs={[{ label: 'About' }]}>
+  <article class="prose prose-slate max-w-none">
+    <h1>About HST GST Canada</h1>
+    <p>{AUTHOR_DESC.en}</p>
+    <h2>Why this site exists</h2>
+    <p>Anyone who needs to add or remove sales tax finds many calculators that do the same thing: they take a province and a rate and multiply. That is fine until the receipt has a child's coat on it, or the invoice is two years old, or the customer is in another province. The official pages have the right answer, but they are spread between a federal agency and four provincial administrations, in as many formats. This site puts them on one table, then lets you ask the question you actually have.</p>
+    <p><strong>{HOME.en.valeur}</strong></p>
+    <h2>Who publishes it</h2>
+    <p>The site is published by {AUTHOR_NAME}, a company that builds calculators from public rules. It is not a public body and has no link with the Canada Revenue Agency, Revenu Québec, any provincial government, accounting software or accounting firm. It sells nothing and takes no commission.</p>
+    <LegalIdentity lang={lang} />
+    <h2>Where the figures come from</h2>
+    <p>Federal rates and rules: the <Fragment set:html={s('cra_rates', 'Canada Revenue Agency')} />. Quebec: <Fragment set:html={s('rq_rates', 'Revenu Québec')} />. British Columbia, Saskatchewan and Manitoba: their <Fragment set:html={s('bc_pst', 'tax')} /> <Fragment set:html={s('sk_pst', 'administration')} /> <Fragment set:html={s('mb_rst', 'pages')} />. The list of sources sits at the foot of each page.</p>
+    <h2>What the site does not do</h2>
+    <p>It does not know your file, your registrations or your invoices. It does not cover every item or special rule, and it is not tax or accounting advice. The <a href={route('method', lang)}>method page</a> lists what is left out and what remains to be confirmed. To report an error, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </article>
+</PageLayout>

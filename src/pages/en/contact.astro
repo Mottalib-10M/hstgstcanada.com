@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { contactPageSchema } from '../../lib/seo';
+const lang = 'en';
+const path = route('contact', lang);
+const description = 'Write to the publisher of HST GST Canada about a 2026 sales tax rate, a rule or a source. Email only, no advice on your own situation, and no product to sell you.';
+---
+<PageLayout title="Contact HST GST Canada 2026: corrections and sources" description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path, lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no form, no phone line and no account: one address, read by the people who keep the calculators up to date.</p>
+    <h2>Messages that help</h2>
+    <ul>
+      <li>A rate or threshold that differs from the official publication: give the province, the date and the link to the source.</li>
+      <li>A result that does not match your receipt: say what you entered and what the receipt shows.</li>
+      <li>An item whose treatment you read differently in a federal or provincial bulletin.</li>
+      <li>A rate change we have not entered yet.</li>
+    </ul>
+    <h2>What we cannot answer</h2>
+    <p>We do not give tax or accounting advice and cannot look at your file. For that, the <a href="https://www.canada.ca/en/revenue-agency.html" rel="noopener">Canada Revenue Agency</a>, Revenu Québec, your province's tax office or an accountant can. The <a href={route('method', lang)}>method page</a> sets out how everything is calculated.</p>
+    <LegalIdentity lang={lang} />
+  </div>
+</PageLayout>
