@@ -717,6 +717,14 @@
         "en": "Ontario: HST point-of-sale rebates"
       },
       "url_en": "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-point-sale-rebates"
+    },
+    "budget2026": {
+      "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-fr.html",
+      "label": {
+        "fr": "Budget fédéral 2026 : mesures fiscales (5 novembre 2026)",
+        "en": "Federal Budget 2026: tax measures (November 5, 2026)"
+      },
+      "url_en": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html"
     }
   },
   "ab": {
