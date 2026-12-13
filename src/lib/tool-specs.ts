@@ -29,7 +29,7 @@ const yesNo = (l: Lang, id: string, label: string, def = 'non'): Input => ({ kin
 
 export const ITEMS: Item[] = ['standard', 'grocery', 'book', 'kids', 'meal'];
 export const itemLabel = (i: Item, l: Lang) => ({
-  standard: T(l, 'Article ou service courant', 'Regular good or service'),
+  standard: T(l, 'Article ou service courant, réparation comprise', 'Regular good or service, repairs included'),
   grocery: T(l, 'Épicerie de base (lait, pain, légumes)', 'Basic groceries (milk, bread, vegetables)'),
   book: T(l, 'Livre imprimé', 'Printed book'),
   kids: T(l, 'Vêtements et chaussures d’enfants', 'Children’s clothing and footwear'),
@@ -63,11 +63,11 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
   /* Le calculateur principal : ajouter ou enlever la taxe. */
   taxe: (l, arg) => ({
     inputs: [
-      { kind: 'choice', id: 'mo', label: T(l, 'Que voulez-vous faire ?', 'What do you need?'), def: 'add', options: [{ value: 'add', label: T(l, 'Ajouter', 'Add tax') }, { value: 'remove', label: T(l, 'Enlever', 'Remove tax') }] },
+      { kind: 'choice', id: 'mo', label: T(l, 'Que voulez-vous faire ?', 'What do you need?'), def: 'add', options: [{ value: 'add', label: T(l, 'Ajouter les taxes', 'Add the tax') }, { value: 'remove', label: T(l, 'Retrouver les taxes', 'Find the tax') }] },
       { ...amountField(l, 100), labelDe: (v) => (v.mo === 'remove' ? T(l, 'Total payé, taxes comprises', 'Total paid, tax included') : T(l, 'Prix avant taxes', 'Price before tax')) } as Input,
       { ...provField(l, 'ON'), choisir: T(l, 'Choisissez la province', 'Choose the province'), rapides: ['ON', 'QC', 'BC', 'AB', 'NS', 'MB'] } as Input,
       { kind: 'select', id: 'ar', label: T(l, 'Ce que vous achetez', 'What you bought'), def: 'standard', options: itemOpts(l) },
-      { kind: 'select', id: 'pe', label: T(l, 'Taux à la date de la facture', 'Rate on the invoice date'), def: '', options: periodOpts(l), wide: true },
+      { kind: 'select', id: 'pe', label: T(l, 'Date du reçu ou de la facture', 'Date on the receipt or invoice'), def: '', options: periodOpts(l), wide: true },
     ],
     run: (v) => {
       const p = s(v, 'pr') as Prov, item = s(v, 'ar') as Item, mode = s(v, 'mo'), i = Number(v.pe);
@@ -77,21 +77,21 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
       const rows: Array<[string, string, number?]> = [[T(l, 'Prix avant taxes', 'Price before tax'), money(b.pre, l)]];
       if (hst) {
         rows.push([`${T(l, 'TVH', 'HST')} ${rate(r, l)}`, money(b.tax, l), b.tax]);
-        rows.push([`${fedLabel(p, LT(l))} ${rate(b.fedRate, l)}`, money(b.fedTax, l)]);
-        rows.push([`${provLabel(p, LT(l))} ${rate(b.provRate, l)}`, money(b.provTax, l)]);
+        rows.push([T(l, `dont part fédérale, ${rate(b.fedRate, l)}`, `of which federal, ${rate(b.fedRate, l)}`), money(b.fedTax, l)]);
+        rows.push([T(l, `dont part provinciale, ${rate(b.provRate, l)}`, `of which provincial, ${rate(b.provRate, l)}`), money(b.provTax, l)]);
       } else {
         rows.push([`${T(l, 'TPS', 'GST')} ${rate(b.fedRate, l)}`, money(b.fedTax, l), b.fedTax]);
         if (b.provRate > 0) rows.push([`${provLabel(p, LT(l))} ${rate(b.provRate, l)}`, money(b.provTax, l), b.provTax]);
       }
-      rows.push([T(l, 'Total des taxes', 'Total tax'), money(b.tax, l)]);
-      rows.push([T(l, 'Total à payer', 'Total to pay'), money(b.total, l)]);
+      if (!hst && b.provRate > 0) rows.push([T(l, 'Total des taxes', 'Total tax'), money(b.tax, l)]);
+      rows.push([mode === 'remove' ? T(l, 'Total payé', 'Total paid') : T(l, 'Total à payer', 'Total to pay'), money(b.total, l)]);
       const out = {
-        label: mode === 'remove' ? T(l, 'Prix avant taxes', 'Price before tax') : T(l, 'Total avec taxes', 'Total with tax'),
-        value: money(mode === 'remove' ? b.pre : b.total, l),
-        sub: r === 0 ? T(l, `Aucune taxe ${provIn(p, l)}`, `No tax ${provIn(p, l)}`) : `${rate(r, l)} ${T(l, 'de taxes', 'tax')} ${provIn(p, l)} · ${taxName(p, LT(l))}`,
+        label: mode === 'remove' ? T(l, 'Taxes comprises dans ce total', 'Tax included in this total') : T(l, 'Total avec taxes', 'Total with tax'),
+        value: money(mode === 'remove' ? b.tax : b.total, l),
+        sub: (mode === 'remove' ? T(l, `Prix avant taxes\u00a0: ${money(b.pre, l)}. `, `Price before tax: ${money(b.pre, l)}. `) : '') + (r === 0 ? T(l, `Aucune taxe ${provIn(p, l)}`, `No tax ${provIn(p, l)}`) : `${rate(r, l)} ${T(l, 'de taxes', 'tax')} ${provIn(p, l)} · ${taxName(p, LT(l))}`),
         rows,
         note: ruleNote(b.rule, item, p, l, b.exact),
-        next: mode === 'remove' ? T(l, 'Comparez ces montants aux lignes de taxe de votre reçu.', 'Compare these amounts with the tax lines on your receipt.') : T(l, 'Si le reçu montre autre chose, vérifiez la date et le type d’article.', 'If the receipt shows something else, check the date and the type of item.'),
+        next: mode === 'remove' ? T(l, 'Votre reçu doit montrer ces montants, à un cent près. Écart plus grand ? Vérifiez la date, ou si certains articles, comme l’épicerie, n’étaient pas taxés.', 'Your receipt should show these amounts, give or take one cent. Bigger gap? Check the date, or whether some items, such as groceries, were not taxed.') : T(l, 'Si le reçu montre autre chose, vérifiez la date et le type d’article.', 'If the receipt shows something else, check the date and the type of item.'),
       } as ReturnType<ToolSpec['run']>;
       if (arg?.tb) {
         out.table = {
@@ -146,7 +146,7 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
   /* Seuil du petit fournisseur. */
   petit: (l) => ({
     inputs: [
-      amountField(l, 6000, 'q1', T(l, 'Il y a trois trimestres', 'Three quarters ago'), undefined, 100000000),
+      amountField(l, 6000, 'q1', T(l, 'Il y a trois trimestres', 'Three quarters ago'), T(l, 'Ce que vous avez facturé, avant taxes et avant dépenses', 'What you invoiced, before tax and before expenses'), 100000000),
       amountField(l, 7000, 'q2', T(l, 'Il y a deux trimestres', 'Two quarters ago'), undefined, 100000000),
       amountField(l, 8000, 'q3', T(l, 'Trimestre précédent', 'Previous quarter'), undefined, 100000000),
       amountField(l, 6000, 'q4', T(l, 'Dernier trimestre terminé', 'Last completed quarter'), undefined, 100000000),
@@ -156,21 +156,22 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
       const th = s(v, 'ty') === 'psb' ? P.smallSupplier.psb : P.smallSupplier.general;
       const q = smallSupplier([n(v, 'q1'), n(v, 'q2'), n(v, 'q3'), n(v, 'q4')], th);
       const msg = {
-        small: T(l, 'Vous restez petit fournisseur', 'You are still a small supplier'),
-        four: T(l, 'Seuil dépassé sur quatre trimestres', 'Threshold passed over four quarters'),
-        single: T(l, 'Seuil dépassé en un trimestre', 'Threshold passed in one quarter'),
+        small: T(l, 'Non, vous n’avez pas à vous inscrire', 'No, you do not have to register'),
+        four: T(l, 'Oui, vous devez vous inscrire à la TPS/TVH', 'Yes, you must register for GST/HST'),
+        single: T(l, 'Oui, vous devez vous inscrire à la TPS/TVH', 'Yes, you must register for GST/HST'),
       }[q.status];
       const what = {
         small: T(l, 'Inscription facultative. Attention aux trimestres à venir : le critère se recalcule à chaque trimestre.', 'Registration is optional. Watch the coming quarters: the test is run again each quarter.'),
-        four: T(l, `Vous cessez d’être petit fournisseur à la fin du mois qui suit ce trimestre, et vous avez ${P.smallSupplier.registerDays} jours pour vous inscrire à compter de la date d’inscription.`, `You stop being a small supplier at the end of the month after this quarter, and you have ${P.smallSupplier.registerDays} days to register from the effective date.`),
+        four: T(l, `Vous percevez la taxe à partir de la fin du mois qui suit ce trimestre. Exemple : trimestre terminé le 30 septembre, taxe sur vos ventes après le 31 octobre. Vous avez ${P.smallSupplier.registerDays} jours pour vous inscrire, à compter de la première de ces ventes.`, `You charge tax from the end of the month after this quarter. Example: quarter ended September 30, tax on your sales after October 31. You have ${P.smallSupplier.registerDays} days to register, counted from the first of those sales.`),
         single: T(l, `Vous cessez de l’être à la vente qui fait dépasser le seuil : cette vente porte déjà la taxe. Inscription dans les ${P.smallSupplier.registerDays} jours.`, `You stop at the sale that takes you over: that sale already carries the tax. Register within ${P.smallSupplier.registerDays} days.`),
       }[q.status];
       return {
-        label: q.status === 'small' ? T(l, 'Marge avant le seuil', 'Room before the threshold') : T(l, 'Au-dessus du seuil', 'Over the threshold by'), value: q.status === 'small' ? whole(q.room, l) : whole(q.over, l),
-        reponse: msg, ton: q.status === 'small' ? 'favorable' : 'attention',
-        rows: [[T(l, 'Ventes taxables, quatre trimestres', 'Taxable sales, four quarters'), whole(q.sum, l), q.sum], [T(l, 'Seuil', 'Threshold'), whole(th, l), th]],
+        label: q.status === 'small' ? T(l, `Il reste avant la limite de ${whole(th, l)}`, `Left before the ${whole(th, l)} limit`) : T(l, `Au-dessus de la limite de ${whole(th, l)}`, `Over the ${whole(th, l)} limit by`), value: q.status === 'small' ? whole(q.room, l) : whole(q.over, l),
+        reponse: msg, 
+        rows: [[T(l, 'Ventes taxables, quatre trimestres', 'Taxable sales, four quarters'), whole(q.sum, l), q.sum], [T(l, 'Limite', 'Limit'), whole(th, l), th]],
         note: what,
         next: q.status === 'small' ? T(l, 'Refaites le test à la fin de chaque trimestre civil.', 'Run the test again at the end of each calendar quarter.') : T(l, 'Inscrivez-vous auprès de l’ARC, ou de Revenu Québec si vous êtes au Québec.', 'Register with the CRA, or with Revenu Québec if you are in Quebec.'),
+        nextLien: q.status === 'small' ? undefined : [T(l, 'Page officielle de l’ARC →', 'Official CRA page →'), l === 'fr' ? P.sources.cra_register.url : P.sources.cra_register.url_en],
       };
     },
   }),

@@ -18,7 +18,7 @@ export interface ToolOut {
   /** La réponse en mots, affichée en gros ; `label : value` passe en ligne secondaire. */
   reponse?: string; ton?: Ton;
   /** Étape suivante, selon le résultat. */
-  next?: string;
+  next?: string; nextLien?: [string, string];
 }
 export interface ToolSpec { inputs: Input[]; run: (v: V) => ToolOut; /** Ce que suppose l'exemple, avec ses valeurs. */ exemple?: (v: V) => string }
 /** The options of a select for the current values, and the value actually in force (the first option

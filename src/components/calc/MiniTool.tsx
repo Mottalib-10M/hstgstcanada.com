@@ -40,6 +40,7 @@ export default function MiniTool({ kind, lang, href, arg }: Props) {
           <table className="mt-3 w-full text-sm"><tbody className="divide-y divide-navy-200">
             {out.rows.slice(0, 4).map(([l, x]) => <tr key={l}><td className="py-1.5 pr-3 text-navy-600 hyphens-auto [overflow-wrap:anywhere]">{l}</td><td className="tabular-nums py-1.5 text-right text-navy-900 [overflow-wrap:break-word]">{x}</td></tr>)}
           </tbody></table>
+          {out.note && <p className="mt-2 text-sm text-navy-700">{out.note}</p>}
         </div>
       </div>
       {href && <a href={href} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{a.c ?? t(lang).openFull} →</a>}

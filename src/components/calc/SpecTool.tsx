@@ -75,7 +75,7 @@ export default function SpecTool({ kind, lang, arg, methodHref, idPrefix = 't' }
       <Head label={out.label} value={out.value} reponse={out.reponse} ton={out.ton} sub={out.sub} />
       <Rows rows={out.rows.map(([l, x]) => [l, x] as [string, string])} />
       {out.note && <Note>{out.note}</Note>}
-      {out.next && <EtapeSuivante texte={out.next} />}
+      {out.next && <EtapeSuivante texte={out.next} lien={out.nextLien} />}
       <ShareRow methodHref={methodHref} labels={ui} />
     </>
   );

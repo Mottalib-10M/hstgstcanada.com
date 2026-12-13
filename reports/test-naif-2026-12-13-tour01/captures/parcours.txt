@@ -1,0 +1,13 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+03 /en/nova-scotia-hst-calculator/ → /en/nova-scotia-hst-calculator/?mo=remove&mt=230&pr=NS&ar=standard&pe=1 (gestes : cliquer=button:has-text("Remove tax") · taper=#p47-mt=230)
+03 même page, replis ouverts (« 03-en-nova-scotia-hst-calculator-Remove-tax-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+04 /en/small-supplier-threshold/ → /en/small-supplier-threshold/?q1=4000&q2=9000&q3=12000&q4=8000&ty=general (gestes : taper=#p12-q1=4000 · taper=#p12-q2=9000 · taper=#p12-q3=12000 · taper=#p12-q4=8000)
+04 même page, replis ouverts (« 04-en-small-supplier-threshold-4000-9000-12-replis-… »)
+-- téléphone neuf en fr-CA : mémoire vide, les gestes qui suivent sont tapés de zéro
+05 /fr/calcul-tps-tvq-quebec/ → /fr/calcul-tps-tvq-quebec/?mo=remove&mt=287.44&pr=QC&ar=standard&pe=0 (gestes : cliquer=button:has-text("Enlever") · taper=#p42-mt=287,44)
+06 menu ☰ ouvert (rubriques dépliées)
+05 même page, replis ouverts (« 05-fr-calcul-tps-tvq-quebec-Enlever-287-44-replis-… »)

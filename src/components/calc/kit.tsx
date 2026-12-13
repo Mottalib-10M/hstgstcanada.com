@@ -60,8 +60,8 @@ export function Shell({ form, result, id, after, lang = 'en', exemple }: { form:
       {montrerRappel(dessous, cle, enExemple) && cle && (
         <button type="button" aria-hidden="true" tabIndex={-1} data-rappel-resultat onClick={() => card.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
           className="mb-4 flex w-full items-baseline justify-between gap-3 rounded-lg border border-accent-200 bg-accent-50 px-3 py-2 text-left lg:hidden">
-          <span className="min-w-0 text-sm font-medium text-navy-700">{cle.label}</span>
-          <span className="tabular-nums shrink-0 max-w-[60%] text-right text-lg font-bold text-navy-900 [overflow-wrap:break-word]">{cle.value}</span>
+          {cle.label && <span className="min-w-0 text-sm font-medium text-navy-700">{cle.label}</span>}
+          <span className={`tabular-nums ${cle.label ? 'shrink-0 max-w-[60%] text-right' : ''} text-lg font-bold text-navy-900 [overflow-wrap:break-word]`}>{cle.value}</span>
         </button>
       )}
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-6">
@@ -91,7 +91,7 @@ export function Head({ label, value, sub, rappel, verdict = false, reponse, ton 
   ton?: Ton }) {
   const report = useContext(ChiffreCle);
   const { enExemple, lang } = useContext(EnExemple);
-  useEffect(() => { report?.({ label, value: rappel ?? reponse ?? value }); }, [report, label, value, rappel, reponse]);
+  useEffect(() => { report?.({ label: reponse && !rappel ? '' : label, value: rappel ?? reponse ?? value }); }, [report, label, value, rappel, reponse]);
   const masque = verdict && enExemple;
   if (reponse && !masque) return (
     <>

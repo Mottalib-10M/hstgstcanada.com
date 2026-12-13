@@ -22,7 +22,7 @@ const jsonLd = [webApplicationSchema({ name: x.h1, description: x.description, p
 if (x.faqs.length) jsonLd.push(faqSchema(x.faqs, lang));
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: guideById(id)?.[lang].card ?? '' }));
 const sources = sourceList(page.sources, lang);
-const read = lang === 'fr' ? 'taux lus sur les sources officielles · estimation, pas un conseil fiscal' : 'rates read on official sources · estimates only, not tax advice';
+const read = lang === 'fr' ? 'site indépendant et gratuit, sans lien avec le gouvernement · estimation, pas un conseil fiscal' : 'free, independent site, not a government service · estimates only, not tax advice';
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} related={related} sources={sources} breadcrumbs={[{ label: group.label[lang] }, { label: x.nav }]}>
   <section slot="hero" class="bg-accent-500">
