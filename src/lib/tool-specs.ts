@@ -146,7 +146,7 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
   /* Seuil du petit fournisseur. */
   petit: (l) => ({
     inputs: [
-      amountField(l, 6000, 'q1', T(l, 'Il y a trois trimestres', 'Three quarters ago'), T(l, 'Ce que vous avez facturé, avant taxes et avant dépenses', 'What you invoiced, before tax and before expenses'), 100000000),
+      amountField(l, 6000, 'q1', T(l, 'Il y a trois trimestres', 'Three quarters ago'), T(l, 'Montant facturé, avant taxes', 'What you invoiced, before tax'), 100000000),
       amountField(l, 7000, 'q2', T(l, 'Il y a deux trimestres', 'Two quarters ago'), undefined, 100000000),
       amountField(l, 8000, 'q3', T(l, 'Trimestre précédent', 'Previous quarter'), undefined, 100000000),
       amountField(l, 6000, 'q4', T(l, 'Dernier trimestre terminé', 'Last completed quarter'), undefined, 100000000),

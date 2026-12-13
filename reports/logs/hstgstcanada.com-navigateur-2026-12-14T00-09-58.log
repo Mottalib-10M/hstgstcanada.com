@@ -1,0 +1,7 @@
+
+> hstgstcanada.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs . && node scripts/check-rendu.mjs .'
+
+check-layout: 58 pages × 4 largeurs, 2 défaut(s)
+  [desktop] /en/small-supplier-threshold/ — aide coincée dans une demi-colonne : « What you invoiced, before tax and before… »
+  [desktop] /fr/seuil-petit-fournisseur/ — aide coincée dans une demi-colonne : « Ce que vous avez facturé, avant taxes et… »
