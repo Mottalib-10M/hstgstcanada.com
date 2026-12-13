@@ -1,0 +1,242 @@
+
+> hstgstcanada.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && node scripts/check-google.mjs . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> hstgstcanada.com@0.1.0 prebuild
+> node scripts/date-maj.mjs
+
+date-maj : 2026-12-13 (inchangée)
+
+> hstgstcanada.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+23:25:22 [types] Generated 21ms
+23:25:22 [build] output: "static"
+23:25:22 [build] mode: "static"
+23:25:22 [build] directory: /Volumes/Lexar/a-publier/Mottalib-10M/hstgstcanada.com/dist/
+23:25:22 [build] Collecting build info...
+23:25:22 [build] ✓ Completed in 37ms.
+23:25:22 [build] Building static entrypoints...
+23:25:24 [vite] ✓ built in 1.52s
+23:25:25 [vite] ✓ built in 570ms
+23:25:25 [build] Rearranging server assets...
+
+ generating static routes 
+23:25:25   ├─ /404.html (+11ms) 
+23:25:25   ├─ /embed/calcul-taxes/index.html (+18ms) 
+23:25:25   ├─ /embed/sales-tax-calculator/index.html (+6ms) 
+23:25:25   ├─ /en/about/index.html (+10ms) 
+23:25:25   ├─ /en/contact/index.html (+5ms) 
+23:25:25   ├─ /en/cookies/index.html (+4ms) 
+23:25:25   ├─ /en/editorial-policy/index.html (+5ms) 
+23:25:25   ├─ /en/legal-notice/index.html (+4ms) 
+23:25:25   ├─ /en/method/index.html (+9ms) 
+23:25:25   ├─ /en/privacy/index.html (+5ms) 
+23:25:25   ├─ /en/widget/index.html (+3ms) 
+23:25:25   ├─ /en/index.html (+18ms) 
+23:25:25   ├─ /en/hst-calculator/index.html (+11ms) 
+23:25:25   ├─ /en/gst-calculator/index.html (+7ms) 
+23:25:25   ├─ /en/reverse-sales-tax-calculator/index.html (+9ms) 
+23:25:25   ├─ /en/what-is-taxable-canada/index.html (+8ms) 
+23:25:25   ├─ /en/gst-hst-rates-history/index.html (+16ms) 
+23:25:25   ├─ /en/gst-hst-rounding-rules/index.html (+5ms) 
+23:25:25   ├─ /en/gst-hst-place-of-supply/index.html (+5ms) 
+23:25:25   ├─ /en/small-supplier-threshold/index.html (+5ms) 
+23:25:25   ├─ /en/gst-hst-invoice-requirements/index.html (+5ms) 
+23:25:25   ├─ /en/gst-hst-quick-method/index.html (+6ms) 
+23:25:25   ├─ /en/input-tax-credit-calculator/index.html (+6ms) 
+23:25:25   ├─ /en/gst-hst-filing-deadlines/index.html (+4ms) 
+23:25:25   ├─ /en/gst-new-housing-rebate-calculator/index.html (+5ms) 
+23:25:25   ├─ /en/ontario-hst-calculator/index.html (+5ms) 
+23:25:25   ├─ /en/quebec-gst-qst-calculator/index.html (+4ms) 
+23:25:25   ├─ /en/bc-pst-calculator/index.html (+4ms) 
+23:25:25   ├─ /en/alberta-gst-calculator/index.html (+4ms) 
+23:25:25   ├─ /en/saskatchewan-pst-calculator/index.html (+8ms) 
+23:25:25   ├─ /en/manitoba-pst-rst-calculator/index.html (+10ms) 
+23:25:25   ├─ /en/nova-scotia-hst-calculator/index.html (+8ms) 
+23:25:25   ├─ /en/new-brunswick-hst-calculator/index.html (+9ms) 
+23:25:25   ├─ /en/newfoundland-hst-calculator/index.html (+6ms) 
+23:25:25   ├─ /en/pei-hst-calculator/index.html (+6ms) 
+23:25:25   ├─ /en/yukon-gst-calculator/index.html (+4ms) 
+23:25:25   ├─ /en/northwest-territories-gst-calculator/index.html (+5ms) 
+23:25:25   ├─ /en/nunavut-gst-calculator/index.html (+4ms) 
+23:25:25   ├─ /fr/a-propos/index.html (+5ms) 
+23:25:25   ├─ /fr/confidentialite/index.html (+4ms) 
+23:25:25   ├─ /fr/contact/index.html (+3ms) 
+23:25:25   ├─ /fr/cookies/index.html (+3ms) 
+23:25:25   ├─ /fr/mentions-legales/index.html (+9ms) 
+23:25:25   ├─ /fr/methode/index.html (+6ms) 
+23:25:25   ├─ /fr/politique-editoriale/index.html (+3ms) 
+23:25:25   ├─ /fr/widget/index.html (+3ms) 
+23:25:25   ├─ /fr/index.html (+7ms) 
+23:25:25   ├─ /fr/calcul-tvh/index.html (+6ms) 
+23:25:25   ├─ /fr/calcul-tps/index.html (+6ms) 
+23:25:25   ├─ /fr/calcul-inverse-taxes/index.html (+7ms) 
+23:25:25   ├─ /fr/articles-taxables-detaxes/index.html (+8ms) 
+23:25:25   ├─ /fr/historique-taux-tps-tvh/index.html (+9ms) 
+23:25:25   ├─ /fr/arrondi-taxes-tps-tvh/index.html (+4ms) 
+23:25:25   ├─ /fr/lieu-de-fourniture-tps-tvh/index.html (+5ms) 
+23:25:25   ├─ /fr/seuil-petit-fournisseur/index.html (+4ms) 
+23:25:25   ├─ /fr/facture-tps-tvh-mentions/index.html (+4ms) 
+23:25:25   ├─ /fr/methode-rapide-tps-tvh/index.html (+5ms) 
+23:25:25   ├─ /fr/calcul-credit-taxe-intrants/index.html (+3ms) 
+23:25:25   ├─ /fr/echeances-tps-tvh/index.html (+3ms) 
+23:25:25   ├─ /fr/remboursement-tps-habitation-neuve/index.html (+3ms) 
+23:25:25   ├─ /fr/calcul-tvh-ontario/index.html (+4ms) 
+23:25:25   ├─ /fr/calcul-tps-tvq-quebec/index.html (+3ms) 
+23:25:25   ├─ /fr/calcul-tvp-colombie-britannique/index.html (+3ms) 
+23:25:25   ├─ /fr/calcul-tps-alberta/index.html (+5ms) 
+23:25:25   ├─ /fr/calcul-tvp-saskatchewan/index.html (+6ms) 
+23:25:25   ├─ /fr/calcul-tvd-manitoba/index.html (+8ms) 
+23:25:25   ├─ /fr/calcul-tvh-nouvelle-ecosse/index.html (+6ms) 
+23:25:25   ├─ /fr/calcul-tvh-nouveau-brunswick/index.html (+5ms) 
+23:25:25   ├─ /fr/calcul-tvh-terre-neuve/index.html (+5ms) 
+23:25:25   ├─ /fr/calcul-tvh-ile-du-prince-edouard/index.html (+6ms) 
+23:25:25   ├─ /fr/calcul-tps-yukon/index.html (+3ms) 
+23:25:25   ├─ /fr/calcul-tps-territoires-du-nord-ouest/index.html (+3ms) 
+23:25:25   ├─ /fr/calcul-tps-nunavut/index.html (+3ms) 
+23:25:25   ├─ /llms.txt (+1ms) 
+23:25:25   ├─ /index.html (+9ms) 
+23:25:25 ✓ Completed in 516ms.
+
+23:25:25 [build] ✓ Completed in 2.65s.
+23:25:25 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+23:25:25 [build] 74 page(s) built in 2.73s
+23:25:25 [build] Complete!
+typo-nbsp: 1051 espace(s) rendue(s) insécable(s) dans 35 page(s)
+check-snippets : 58 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Volumes/Lexar/a-publier/Mottalib-10M/hstgstcanada.com
+
+
+ Test Files  16 passed (16)
+      Tests  638 passed (638)
+   Start at  23:25:31
+   Duration  1.29s (transform 2.56s, setup 0ms, import 3.99s, tests 1.60s, environment 2ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 58 pages indexables, 0 à corriger
+
+. : 58 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 73 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 77 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 66 source(s) (54 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 7 bloquée(s) aux robots
+  ? 403 https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/regles-de-base-relatives-a-lapplication-de-la-tpstvh-et-de-la-tvq/historique-des-taux/  (à vérifier à la main)
+  ? 403 https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/basic-rules-for-applying-the-gsthst-and-qst/tables-of-gst-and-qst-rates/  (à vérifier à la main)
+  ? 403 https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/perception-de-la-tps-et-de-la-tvq/calcul-des-taxes/  (à vérifier à la main)
+  ? 403 https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/  (à vérifier à la main)
+  ? 403 https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/declaration-de-la-tps-et-de-la-tvq/methode-rapide-de-calcul-des-montants-de-la-tps-et-de-la-tvq-a-remettre/  (à vérifier à la main)
+  ? 403 https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/reporting-gsthst-and-qst/the-quick-method-of-accounting-for-calculating-gst-and-qst-remittances/  (à vérifier à la main)
+  ? 403 https://www.revenuquebec.ca/en/citizens/consumption-taxes/taxable-zero-rated-or-tax-exempt-goods-and-services/gst-and-qst/other-situations/books/printed-books/  (à vérifier à la main)
+   (avertissement) /en/ : liste courte réglée d'avance (home-ar) dans « home-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/alberta-gst-calculator/ : liste courte réglée d'avance (p44-ar) dans « p44-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/bc-pst-calculator/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/bc-pst-calculator/ : liste courte réglée d'avance (p43-ar) dans « p43-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/gst-calculator/ : liste courte réglée d'avance (m-taxe-mo) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/gst-calculator/ : liste courte réglée d'avance (p2-ar) dans « p2-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/gst-hst-place-of-supply/ : liste courte réglée d'avance (p11-ty) dans « p11-lieu » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/gst-hst-rates-history/ : liste courte réglée d'avance (m-taxe-pe) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/gst-hst-rates-history/ : liste courte réglée d'avance (p5-ar) dans « p5-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/gst-hst-rates-history/ : liste courte réglée d'avance (p5-pe) dans « p5-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/hst-calculator/ : liste courte réglée d'avance (p1-ar) dans « p1-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/input-tax-credit-calculator/ : liste courte réglée d'avance (m-cti-rp) dans « cti » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/manitoba-pst-rst-calculator/ : liste courte réglée d'avance (m-taxe-pe) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/manitoba-pst-rst-calculator/ : liste courte réglée d'avance (p46-ar) dans « p46-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/manitoba-pst-rst-calculator/ : liste courte réglée d'avance (p46-pe) dans « p46-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/new-brunswick-hst-calculator/ : liste courte réglée d'avance (p48-ar) dans « p48-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/new-brunswick-hst-calculator/ : liste courte réglée d'avance (p48-pe) dans « p48-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/newfoundland-hst-calculator/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/newfoundland-hst-calculator/ : liste courte réglée d'avance (p49-ar) dans « p49-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/newfoundland-hst-calculator/ : liste courte réglée d'avance (p49-pe) dans « p49-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/northwest-territories-gst-calculator/ : liste courte réglée d'avance (p52-ar) dans « p52-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/nova-scotia-hst-calculator/ : liste courte réglée d'avance (m-taxe-pe) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/nova-scotia-hst-calculator/ : liste courte réglée d'avance (p47-ar) dans « p47-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/nova-scotia-hst-calculator/ : liste courte réglée d'avance (p47-pe) dans « p47-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/nunavut-gst-calculator/ : liste courte réglée d'avance (p53-ar) dans « p53-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ontario-hst-calculator/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/ontario-hst-calculator/ : liste courte réglée d'avance (p41-ar) dans « p41-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pei-hst-calculator/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pei-hst-calculator/ : liste courte réglée d'avance (p50-ar) dans « p50-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/pei-hst-calculator/ : liste courte réglée d'avance (p50-pe) dans « p50-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/quebec-gst-qst-calculator/ : liste courte réglée d'avance (m-taxe-mo) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/quebec-gst-qst-calculator/ : liste courte réglée d'avance (p42-ar) dans « p42-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/reverse-sales-tax-calculator/ : liste courte réglée d'avance (p3-ar) dans « p3-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/saskatchewan-pst-calculator/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/saskatchewan-pst-calculator/ : liste courte réglée d'avance (p45-ar) dans « p45-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/saskatchewan-pst-calculator/ : liste courte réglée d'avance (p45-pe) dans « p45-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/small-supplier-threshold/ : liste courte réglée d'avance (p12-ty) dans « p12-petit » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/what-is-taxable-canada/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/what-is-taxable-canada/ : liste courte réglée d'avance (p4-ar) dans « p4-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/yukon-gst-calculator/ : liste courte réglée d'avance (p51-ar) dans « p51-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/ : liste courte réglée d'avance (home-ar) dans « home-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/articles-taxables-detaxes/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/articles-taxables-detaxes/ : liste courte réglée d'avance (p4-ar) dans « p4-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-credit-taxe-intrants/ : liste courte réglée d'avance (m-cti-rp) dans « cti » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-inverse-taxes/ : liste courte réglée d'avance (p3-ar) dans « p3-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps-alberta/ : liste courte réglée d'avance (p44-ar) dans « p44-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps-nunavut/ : liste courte réglée d'avance (p53-ar) dans « p53-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps-territoires-du-nord-ouest/ : liste courte réglée d'avance (p52-ar) dans « p52-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps-tvq-quebec/ : liste courte réglée d'avance (m-taxe-mo) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps-tvq-quebec/ : liste courte réglée d'avance (p42-ar) dans « p42-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps-yukon/ : liste courte réglée d'avance (p51-ar) dans « p51-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps/ : liste courte réglée d'avance (m-taxe-mo) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tps/ : liste courte réglée d'avance (p2-ar) dans « p2-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvd-manitoba/ : liste courte réglée d'avance (m-taxe-pe) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvd-manitoba/ : liste courte réglée d'avance (p46-ar) dans « p46-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvd-manitoba/ : liste courte réglée d'avance (p46-pe) dans « p46-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-ile-du-prince-edouard/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-ile-du-prince-edouard/ : liste courte réglée d'avance (p50-ar) dans « p50-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-ile-du-prince-edouard/ : liste courte réglée d'avance (p50-pe) dans « p50-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-nouveau-brunswick/ : liste courte réglée d'avance (p48-ar) dans « p48-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-nouveau-brunswick/ : liste courte réglée d'avance (p48-pe) dans « p48-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-nouvelle-ecosse/ : liste courte réglée d'avance (m-taxe-pe) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-nouvelle-ecosse/ : liste courte réglée d'avance (p47-ar) dans « p47-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-nouvelle-ecosse/ : liste courte réglée d'avance (p47-pe) dans « p47-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-ontario/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-ontario/ : liste courte réglée d'avance (p41-ar) dans « p41-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-terre-neuve/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-terre-neuve/ : liste courte réglée d'avance (p49-ar) dans « p49-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh-terre-neuve/ : liste courte réglée d'avance (p49-pe) dans « p49-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvh/ : liste courte réglée d'avance (p1-ar) dans « p1-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvp-colombie-britannique/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvp-colombie-britannique/ : liste courte réglée d'avance (p43-ar) dans « p43-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvp-saskatchewan/ : liste courte réglée d'avance (m-taxe-ar) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvp-saskatchewan/ : liste courte réglée d'avance (p45-ar) dans « p45-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/calcul-tvp-saskatchewan/ : liste courte réglée d'avance (p45-pe) dans « p45-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/historique-taux-tps-tvh/ : liste courte réglée d'avance (m-taxe-pe) dans « taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/historique-taux-tps-tvh/ : liste courte réglée d'avance (p5-ar) dans « p5-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/historique-taux-tps-tvh/ : liste courte réglée d'avance (p5-pe) dans « p5-taxe » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/lieu-de-fourniture-tps-tvh/ : liste courte réglée d'avance (p11-ty) dans « p11-lieu » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /fr/seuil-petit-fournisseur/ : liste courte réglée d'avance (p12-ty) dans « p12-petit » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 53 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 58 pages, 58 avec hreflang, 0 à corriger
+. : 29 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (75 pages, Clarity sur 71, GA4 G-KBR1C4FM8E sur 71, langues en, fr)
+check-droits : 73 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : floodcostzip.com (29 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 8 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 397 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/53 page(s) où le terme-clé du titre manque {}
+check-charte : 52 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 19 page(s) de service et légales, 8 fichier(s) du gabarit, 0 reste(s) d’un autre site
+  ?? /google974422056b789dc0/ : pas d'image de partage (og:image)
+check-google : 59 page(s) lues, 0 défaut(s), 1 à regarder
+relever-statique : check:statique vert relevé pour 68082ad (reports/logs/.statique-ok)
