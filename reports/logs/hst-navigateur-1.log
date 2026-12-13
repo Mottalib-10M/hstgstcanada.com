@@ -1,0 +1,6 @@
+
+> hstgstcanada.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs . && node scripts/check-rendu.mjs .'
+
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
