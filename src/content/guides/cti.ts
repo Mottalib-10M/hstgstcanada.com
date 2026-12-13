@@ -30,7 +30,7 @@ export default defineGuide({
       { q: 'Can I claim tax on a car or a home office?', a: `Yes, for the share used in commercial activities, and the rules differ for individuals, partnerships and corporations, and for capital property such as vehicles. Passenger vehicles have a cap on the amount that counts. Work out the commercial share from real records, such as a mileage log. The calculator on this page applies the percentage you enter to the tax paid.` },
     ],
     body: (h) => `
-<h2>What comes back, by province</h2>
+<h2>What an input tax credit gives back, by province</h2>
 <p>The same ${h.m(1000)} purchase before tax, for a business registered for GST/HST and fully used in commercial activities. The ${h.src('cra_itc', 'Canada Revenue Agency page on credits')} gives the conditions.</p>
 ${h.table(['Purchase in', 'Total paid', 'Credit', 'Quebec refund', 'Stays a cost'], [
   [K.prov('ON', 'en'), h.c(1130), h.c(on.itc), h.c(0), h.c(0)],
@@ -74,7 +74,7 @@ ${h.mini('cti', { t: 'A client lunch in Ontario', p: ['mt', 'rp'], d: { mt: 113,
       { q: 'Peut-on récupérer la taxe sur une voiture ou un bureau à domicile ?', a: `Oui, pour la part utilisée dans les activités commerciales, et les règles diffèrent selon qu'il s'agit d'un particulier, d'une société de personnes ou d'une société, et pour les immobilisations comme les véhicules. Un plafond limite le montant retenu pour les voitures de tourisme. Établissez la part commerciale à partir de registres réels, comme un carnet de route. Le calculateur applique le pourcentage entré à la taxe payée.` },
     ],
     body: (h) => `
-<h2>Ce qui revient, selon la province</h2>
+<h2>Le crédit de taxe sur les intrants selon la province</h2>
 <p>Le même achat de ${h.m(1000)} avant taxes, par une entreprise inscrite à la TPS/TVH, utilisé entièrement dans ses activités commerciales. La ${h.src('cra_itc', 'page de l’Agence du revenu du Canada sur les crédits')} donne les conditions.</p>
 ${h.table(['Achat en', 'Total payé', 'Crédit', 'RTI du Québec', 'Reste un coût'], [
   [K.prov('ON', 'fr'), h.c(1130), h.c(on.itc), h.c(0), h.c(0)],

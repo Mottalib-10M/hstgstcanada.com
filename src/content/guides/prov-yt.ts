@@ -18,7 +18,7 @@ export default defineGuide({
     title: `GST Yukon ${Y}: ${E.r(rate)} Calculator, Orders From the South`,
     description: `GST Yukon ${Y}: add or remove ${E.r(rate)} on any amount, with no territorial sales tax on top, and check that an order shipped from the South was charged the right rate.`,
     h1: `GST in Yukon in ${Y}: ${E.r(rate)} and orders shipped north`,
-    intro: 'Yukon pays the federal rate only. The calculator gives the tax in both directions; the page shows what a southern store should charge when it delivers to you.',
+    intro: 'In Yukon, you pay only the GST. Enter a price to add it or a total to take it out. The page also shows what a southern store should charge when it delivers to you.',
     resume: `Yukon has one sales tax in ${Y}: the federal Goods and Services Tax of ${E.r(rate)}. The Canada Revenue Agency's table shows no territorial sales tax alongside it. On ${E.c(1000)}, the tax is ${E.c(a1000.tax)} and the total ${E.c(a1000.total)}; a total of ${E.c(525)} holds a price of ${E.c(back.pre)}. The point worth checking is online shopping. For goods, the place of supply is the province or territory of delivery, wherever the seller sits. An ${E.c(order)} order sent to Whitehorse from Ontario should carry ${E.c(hereTax.tax)} of GST, not the ${E.c(onTax.tax)} of HST an Ontario address would pay. A checkout that shows the higher tax probably has the wrong destination. Goods you collect in person in another province are different: there, the tax of that province applies.`,
     faqs: [
       { q: 'Is there PST in Yukon?', a: `No. The Canada Revenue Agency's rates table shows ${E.r(rate)} of GST and 0% of provincial sales tax for Yukon, so a regular purchase carries ${E.r(rate)} in total. On ${E.c(200)}, that is ${E.c(K.add(200, 'YT').tax)}. Basic groceries are zero-rated, so they pay nothing, and some services such as most residential rentals of a month or longer are exempt.` },
@@ -26,7 +26,7 @@ export default defineGuide({
       { q: 'What tax do I pay when I buy something in person in Toronto and bring it to Yukon?', a: `You pay the tax of the place where the goods are delivered to you, which is Ontario here: ${E.r(K.rate('ON'))} of HST on regular goods. On ${E.c(order)}, that is ${E.c(inON.tax)}. Having the store ship the same goods to Whitehorse instead brings the tax to ${E.c(ship.tax)}, since the place of supply is then Yukon. Bringing them home yourself does not change the receipt.` },
     ],
     body: (h) => `
-<h2>What a southern store should charge</h2>
+<h2>GST in Yukon: what a southern store should charge</h2>
 <p>The rule comes from the ${h.src('cra_place', 'place-of-supply page')} of the Canada Revenue Agency: when goods are mailed or couriered, the place of supply is the province or territory they are sent to. So the location of the warehouse is irrelevant. A registered seller applies the destination's rate.</p>
 ${h.table(['If the same order went to', 'Rate', `Tax on ${h.c(order)}`], [
   ['Whitehorse', h.r(hereTax.rate), h.c(hereTax.tax)],
@@ -51,7 +51,7 @@ ${h.mini('lieu', { t: 'What should this order carry?', p: ['de', 'mt'], d: { de:
     title: `TPS Yukon ${Y} : calcul à ${F.r(rate)}, commandes en ligne aussi`,
     description: `TPS Yukon ${Y} : ajoutez ou enlevez ${F.r(rate)} sur tout montant, sans taxe territoriale en plus, et vérifiez qu’une commande venue du Sud porte le bon taux. Gratuit.`,
     h1: `La TPS au Yukon en ${Y} : ${F.r(rate)} et les commandes livrées au Nord`,
-    intro: 'Le Yukon ne paie que le taux fédéral. Le calculateur donne la taxe dans les deux sens ; la page montre ce qu’un commerce du Sud doit facturer quand il vous livre.',
+    intro: 'Au Yukon, on ne paie que la TPS. Entrez un prix pour l’ajouter ou un total pour la retirer. La page montre aussi ce qu’un commerce du Sud doit facturer quand il vous livre.',
     resume: `Le Yukon a une seule taxe de vente en ${Y} : la taxe fédérale sur les produits et services, de ${F.r(rate)}. Le tableau de l'Agence du revenu du Canada n'indique aucune taxe de vente territoriale à côté. Sur ${F.c(1000)}, la taxe est de ${F.c(a1000.tax)} et le total de ${F.c(a1000.total)} ; un total de ${F.c(525)} contient un prix de ${F.c(back.pre)}. Le point à vérifier, c'est l'achat en ligne. Pour un bien, le lieu de fourniture est la province ou le territoire de livraison, où que soit le vendeur. Une commande de ${F.c(order)} envoyée d'Ontario à Whitehorse doit porter ${F.c(hereTax.tax)} de TPS, et non les ${F.c(onTax.tax)} de TVH d'une adresse ontarienne. Un panier qui affiche la taxe la plus élevée a sans doute la mauvaise destination. Un bien pris en personne dans une autre province est un autre cas : la taxe de cette province s'applique.`,
     faqs: [
       { q: 'Y a-t-il une TVP au Yukon ?', a: `Non. Le tableau des taux de l'Agence du revenu du Canada indique ${F.r(rate)} de TPS et 0 % de taxe de vente provinciale pour le Yukon : un achat courant porte donc ${F.r(rate)} en tout. Sur ${F.c(200)}, cela fait ${F.c(K.add(200, 'YT').tax)}. L'épicerie de base est détaxée et ne paie rien, et certains services, comme la plupart des loyers résidentiels d'un mois ou plus, sont exonérés.` },
@@ -59,7 +59,7 @@ ${h.mini('lieu', { t: 'What should this order carry?', p: ['de', 'mt'], d: { de:
       { q: 'Quelle taxe paie-t-on en achetant sur place à Toronto pour rapporter au Yukon ?', a: `Celle du lieu où le bien vous est remis, soit ici l'Ontario : ${F.r(K.rate('ON'))} de TVH sur un bien courant. Sur ${F.c(order)}, cela fait ${F.c(inON.tax)}. Si le commerce expédie le même bien à Whitehorse, la taxe revient à ${F.c(ship.tax)}, car le lieu de fourniture est alors le Yukon. Le rapporter vous-même chez vous ne change rien au reçu.` },
     ],
     body: (h) => `
-<h2>Ce qu'un commerce du Sud doit facturer</h2>
+<h2>TPS au Yukon : ce qu'un commerce du Sud doit facturer</h2>
 <p>La règle vient de la ${h.src('cra_place', 'page du lieu de fourniture')} de l'Agence du revenu du Canada : quand un bien est envoyé par la poste ou par messagerie, le lieu de fourniture est la province ou le territoire de destination. L'emplacement de l'entrepôt ne compte donc pas. Un vendeur inscrit applique le taux de la destination.</p>
 ${h.table(['Si la même commande allait à', 'Taux', `Taxe sur ${h.c(order)}`], [
   ['Whitehorse', h.r(hereTax.rate), h.c(hereTax.tax)],

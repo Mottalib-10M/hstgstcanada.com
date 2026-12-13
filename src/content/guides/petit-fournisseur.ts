@@ -25,7 +25,7 @@ export default defineGuide({
       { q: 'Should I register for GST/HST voluntarily under the threshold?', a: `It can pay when you buy a lot with tax or sell mostly to registered businesses, since those customers recover what you charge and you recover what you pay. It costs more when you sell to consumers, who bear the tax in full. Registration brings invoices, returns and deadlines with it, so weigh that work against the credits you would claim.` },
     ],
     body: (h) => `
-<h2>Why two tests give two dates</h2>
+<h2>Small supplier threshold: why two tests give two dates</h2>
 <p>The ${h.src('cra_register', 'Canada Revenue Agency page on registering')} separates a sudden jump from a slow build-up, and the date you start charging depends on which one you are in.</p>
 ${h.table(['Four quarters', 'Total', 'Result', 'You must charge tax from'], [
   [[6000, 7000, 8000, 6000].map((x) => h.m(x)).join(', '), h.m(steady.sum), 'Still a small supplier', `No obligation; ${h.m(steady.room)} of room left`],
@@ -59,7 +59,7 @@ ${h.mini('petit', { t: 'One big quarter after three quiet ones', p: ['q4'], d: {
       { q: 'Faut-il s’inscrire volontairement à la TPS/TVH sous le seuil ?', a: `Cela peut être rentable si vous achetez beaucoup avec taxes ou vendez surtout à des entreprises inscrites : elles récupèrent ce que vous facturez et vous récupérez ce que vous payez. C'est plus coûteux si vous vendez à des particuliers, qui supportent toute la taxe. L'inscription entraîne factures, déclarations et échéances : pesez ce travail contre les crédits à réclamer.` },
     ],
     body: (h) => `
-<h2>Pourquoi deux critères donnent deux dates</h2>
+<h2>Petit fournisseur : pourquoi deux critères donnent deux dates</h2>
 <p>La ${h.src('cra_register', 'page de l’Agence du revenu du Canada sur l’inscription')} distingue le saut brusque de la montée lente, et la date où vous commencez à percevoir la taxe dépend du cas.</p>
 ${h.table(['Quatre trimestres', 'Total', 'Résultat', 'Vous percevez la taxe à partir de'], [
   [[6000, 7000, 8000, 6000].map((x) => h.m(x)).join(', '), h.m(steady.sum), 'Encore petit fournisseur', `Aucune obligation ; il reste ${h.m(steady.room)} de marge`],

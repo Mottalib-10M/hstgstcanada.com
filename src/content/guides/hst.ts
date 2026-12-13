@@ -6,7 +6,7 @@ const F = K.fr, E = K.en, Y = K.YEAR;
 const HST = K.PROVS.filter((p) => K.system(p) === 'hst');
 const on = K.rate('ON'), ns = K.rate('NS'), nb = K.rate('NB');
 const fed = K.cur('ON').fed;
-const budget = K.P.watch.federal_budget;
+const budget = K.P.budget;
 const ex = (p: 'ON' | 'NS' | 'NB') => K.add(1000, p);
 const nsOld = K.add(1000, 'NS', 'standard', 0);
 const bookNB = K.add(100, 'NB', 'book'), kidsNB = K.add(100, 'NB', 'kids'), kidsNS = K.add(100, 'NS', 'kids');
@@ -33,7 +33,7 @@ export default defineGuide({
       { q: 'Did the HST go down in Nova Scotia?', a: `Yes. The provincial part fell from ${E.r(K.cur('NS').prov + 0.01)} to ${E.r(K.cur('NS').prov)} on April 1, 2025, taking the total from ${E.r(K.rateAt('NS', 0))} to ${E.r(ns)}. An invoice for a sale made before that date can still carry the older rate, under transition rules. Our calculator lets you pick that older period to check such an invoice.` },
     ],
     body: (h) => `
-<h2>The five rates side by side</h2>
+<h2>HST calculator rates: the five provinces side by side</h2>
 <p>The ${h.src('cra_rates', 'rates table of the Canada Revenue Agency')} is the reference for every line below. The last column gives the number to divide a total by when you need the price before tax, which the ${h.a('inverse', 'reverse calculator')} does for you.</p>
 ${h.table(['Province', 'HST', 'Federal', 'Provincial', `Tax on ${h.c(100)}`, 'Total', 'Divide by'], rows('en'), `HST in force in ${Y}.`, ['l', 'r', 'r', 'r', 'r', 'r', 'r'])}
 <p>Read the provincial column first when a figure looks wrong. A ${h.c(1000)} bill in Halifax carries ${h.c(ex('NS').tax)} today, and ${h.c(nsOld.tax)} before the 2025 cut. Someone comparing a quote from Moncton with one from Toronto is looking at a gap of ${h.c(ex('NB').tax - ex('ON').tax)} per ${h.c(1000)} that has nothing to do with the sellers' prices.</p>
@@ -42,8 +42,8 @@ ${h.table(['Province', 'HST', 'Federal', 'Provincial', `Tax on ${h.c(100)}`, 'To
 <h2>When the rate on the page is not what you pay</h2>
 <p>All five provinces give back their part on printed books, as ${h.src('gi065', 'Info Sheet GI-065')} lists, so a ${h.c(100)} book in New Brunswick costs ${h.c(bookNB.total)} rather than ${h.c(K.add(100, 'NB').total)}. Children's clothing is another matter. According to ${h.src('gi063', 'Info Sheet GI-063')}, Ontario, Nova Scotia and Prince Edward Island rebate it, while New Brunswick and Newfoundland and Labrador do not: ${h.c(100)} of children's clothes comes to ${h.c(kidsNS.total)} in Halifax and ${h.c(kidsNB.total)} in Saint John. Choose the item in the calculator and it applies the right rule. The full table is on the ${h.a('articles', 'taxable items page')}.</p>
 ${h.mini('taxe', { t: 'The same price in another HST province', p: ['pr', 'mt'], d: { pr: 'NS', mt: 1000 } })}
-<h2>A date to watch</h2>
-<p>This page was last checked before the federal budget announced for ${h.day(budget)}. At the time of writing, that budget has not been tabled, and it may change GST/HST rules. We will re-read the rules after it, and any new rate will go into the same dated table, so older invoices keep their older rate here. The ${h.a('historique', 'rate history')} shows how that table is built.</p>
+<h2>HST rates for 2027</h2>
+<p>The federal budget of ${h.day(budget)} left every HST rate as it was: its ${h.src('budget2026', 'sales tax measures')} concern massage therapy, one cancer treatment device and financial institutions. Any new rate will go into the same dated table, so older invoices keep their older rate here. The ${h.a('historique', 'rate history')} shows how that table is built.</p>
 `,
   },
   fr: {
@@ -70,8 +70,8 @@ ${h.table(['Province', 'TVH', 'Fédéral', 'Provincial', `Taxe sur ${h.c(100)}`,
 <h2>Quand le taux affiché n'est pas celui que vous payez</h2>
 <p>Les cinq provinces rendent leur part sur les livres imprimés, comme l'indique ${h.src('gi065', 'l’info-fiche GI-065')} : un livre à ${h.c(100)} au Nouveau-Brunswick coûte ${h.c(bookNB.total)} et non ${h.c(K.add(100, 'NB').total)}. Les vêtements d'enfants suivent une autre règle. Selon ${h.src('gi063', 'l’info-fiche GI-063')}, l'Ontario, la Nouvelle-Écosse et l'Île-du-Prince-Édouard les remboursent, mais pas le Nouveau-Brunswick ni Terre-Neuve-et-Labrador : ${h.c(100)} de vêtements d'enfants font ${h.c(kidsNS.total)} à Halifax et ${h.c(kidsNB.total)} à Saint-Jean. Choisissez l'article dans le calculateur et il applique la bonne règle. Le tableau complet se trouve sur la ${h.a('articles', 'page des articles taxables')}.</p>
 ${h.mini('taxe', { t: 'Le même prix dans une autre province harmonisée', p: ['pr', 'mt'], d: { pr: 'NS', mt: 1000 } })}
-<h2>Une date à surveiller</h2>
-<p>Cette page a été relue avant le budget fédéral annoncé pour le ${h.day(budget)}. Au moment d'écrire, ce budget n'a pas été déposé, et il peut changer des règles de la TPS/TVH. Nous relirons les règles après son dépôt, et un nouveau taux irait dans le même tableau daté : les anciennes factures gardent ici leur ancien taux. L'${h.a('historique', 'historique des taux')} montre comment ce tableau est construit.</p>
+<h2>Les taux de TVH pour 2027</h2>
+<p>Le budget fédéral du ${h.day(budget)} n'a touché à aucun taux de TVH : ses ${h.src('budget2026', 'mesures de taxe de vente')} visent la massothérapie, un appareil de traitement du cancer et les institutions financières. Un nouveau taux irait dans le même tableau daté : les anciennes factures gardent ici leur ancien taux. L'${h.a('historique', 'historique des taux')} montre comment ce tableau est construit.</p>
 `,
   },
 });

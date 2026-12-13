@@ -31,7 +31,7 @@ export default defineGuide({
       { q: 'Do accountants and engineers charge PST in BC now?', a: `No. The province had planned to extend PST to accounting, bookkeeping, architectural, engineering, geoscience, non-residential real estate and security services on October 1, ${Y}. The province announced a pause on September 18, saying it would delay the change until the trade war is over. Firms that had already registered for a PST account are told they should cancel it.` },
     ],
     body: (h) => `
-<h2>Not one rate but a short table</h2>
+<h2>PST in BC: not one rate but a short table</h2>
 <p>The ${h.src('bc_pst', 'province’s PST page')} gives ${h.r(c.prov)} as the general rate, "with some exceptions". The exceptions are worth knowing, because a generic calculator applies ${h.r(rate)} to all of them.</p>
 ${h.table(['What you buy', 'PST', 'With GST', `Tax on ${h.c(100)}`], [
   ['Most goods and taxable services', h.r(c.prov), h.r(rate), h.c(a100.tax)],
@@ -63,7 +63,7 @@ ${h.mini('taxe', { t: 'Same price, different item', p: ['mt', 'ar'], d: { pr: 'B
     title: `TVP Colombie-Britannique ${Y} : calcul à ${F.r(c.prov)} + TPS`,
     description: `TVP Colombie-Britannique ${Y} : ajoutez ou enlevez ${F.r(c.prov)} de TVP et ${F.r(c.fed)} de TPS, voyez toutes les exemptions, l’alcool à ${F.r(B.liquor)} et les changements du 1er octobre.`,
     h1: `La TVP en Colombie-Britannique en ${Y} : ${F.r(c.prov)}, avec bien des exceptions`,
-    intro: 'Entrez un prix ou le total d’un reçu. Le calculateur sépare la TPS et la TVP, et retire la TVP des articles que la province exempte, comme les repas au restaurant et les vêtements d’enfants.',
+    intro: 'Entrez un prix ou le total d’un reçu de la Colombie-Britannique. Le calculateur sépare la TPS et la TVP, et retire la TVP des articles exemptés, comme les repas au restaurant et les vêtements d’enfants.',
     resume: `La Colombie-Britannique ajoute une taxe de vente provinciale de ${F.r(c.prov)} à la TPS fédérale de ${F.r(c.fed)}, soit ${F.r(rate)} sur la plupart des achats. Ce sont deux taxes distinctes, calculées chacune sur le prix avant taxes : ${F.c(100)} donnent ${F.c(a100.fedTax)} de TPS, ${F.c(a100.provTax)} de TVP et une facture de ${F.c(a100.total)}. La TVP n'a pourtant pas un seul taux : l'alcool paie ${F.r(B.liquor)}, l'hébergement ${F.r(B.accommodation)}, et les véhicules suivent leur propre barème. Bien des choses n'en paient aucune, dont les repas au restaurant, les livres et les vêtements d'enfants, qui ne portent alors que la TPS. L'année ${Y} a apporté de vrais changements. L'élargissement de la TVP à la comptabilité, au génie et à d'autres services professionnels, prévu pour le 1er octobre, a été suspendu le 18 septembre, tandis que les exemptions sur les retouches de vêtements, les patrons, le câble de base et les lignes résidentielles ont pris fin à cette date comme prévu.`,
     faqs: [
       { q: 'Quel est le taux de la TVP en Colombie-Britannique ?', a: `Le taux général est de ${F.r(c.prov)} du prix d'achat ou de location, ajouté à la TPS fédérale de ${F.r(c.fed)}, soit ${F.r(rate)} en tout. La province applique d'autres taux à certains biens et services : ${F.r(B.liquor)} sur l'alcool, ${F.r(B.accommodation)} sur l'hébergement et ${F.r(B.fossilFuelSystems)} sur les systèmes à combustion de combustibles fossiles. Les taux des véhicules varient et figurent dans un bulletin provincial distinct.` },
@@ -71,7 +71,7 @@ ${h.mini('taxe', { t: 'Same price, different item', p: ['mt', 'ar'], d: { pr: 'B
       { q: 'Les comptables et les ingénieurs facturent-ils la TVP en Colombie-Britannique ?', a: `Non. La province prévoyait d'étendre la TVP à la comptabilité, à la tenue de livres, à l'architecture, au génie, à la géoscience, à l'immobilier non résidentiel et aux services de sécurité le 1er octobre ${Y}. La province a annoncé une pause le 18 septembre, en disant reporter ce changement jusqu'à la fin de la guerre commerciale. Les entreprises déjà inscrites à un compte de TVP sont invitées à l'annuler.` },
     ],
     body: (h) => `
-<h2>Pas un taux, mais un petit tableau</h2>
+<h2>TVP en Colombie-Britannique : un petit tableau de taux</h2>
 <p>La ${h.src('bc_pst', 'page de la province sur la TVP')} donne ${h.r(c.prov)} comme taux général, avec des exceptions. Elles méritent d'être connues, car un calculateur générique leur applique à toutes ${h.r(rate)}.</p>
 ${h.table(['Ce que vous achetez', 'TVP', 'Avec la TPS', `Taxes sur ${h.c(100)}`], [
   ['La plupart des biens et services taxables', h.r(c.prov), h.r(rate), h.c(a100.tax)],

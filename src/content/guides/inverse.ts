@@ -28,7 +28,7 @@ export default defineGuide({
     title: `Reverse HST ${Y}: From Total to Price, All 13 Provinces`,
     description: `Reverse HST and sales tax ${Y}: find the exact price before tax from any total, with the divisor for each province and the tax on each line, to the cent.`,
     h1: `Reverse sales tax calculator ${Y}: from total to price`,
-    intro: 'You have a total and need what is inside it, for a receipt, an expense claim or a price list. Enter the total and the province: the price and each tax come back to the cent.',
+    intro: 'The reverse HST calculator takes the tax out of a total. Enter what you paid and the province: you get the price before tax and each tax, to the cent.',
     resume: `To take sales tax out of a total, divide the total by one plus the rate, then round to the cent. In Ontario, ${E.c(113)} divided by ${div('ON', 'en')} gives ${E.c(b113.pre)} before tax and ${E.c(b113.tax)} of HST. The divisor is ${div('AB', 'en')} in Alberta and the territories, ${div('SK', 'en')} in Saskatchewan, ${div('BC', 'en')} in British Columbia and Manitoba, ${div('NS', 'en')} in Nova Scotia, ${div('NB', 'en')} in New Brunswick, Newfoundland and Labrador and Prince Edward Island, and ${div('QC', 'en')} in Quebec. The common mistake is to take the rate of the total: ${E.r(on)} of ${E.c(113)} gives ${E.c(wrong113)}, which is too high, because the tax was charged on the lower price. There is one more wrinkle. A price moves by one cent while the total can jump by two, so at every rate some totals cannot be produced by any price. Our calculator finds the exact price when one exists, and tells you when none does.`,
     faqs: [
       { q: 'How do you calculate sales tax backwards?', a: `Divide the total by one plus the tax rate. With ${E.r(on)}, divide by ${div('ON', 'en')}; the result is the price, and the difference from the total is the tax. On ${E.c(5650)} in Ontario, that gives ${E.c(big.pre)} and ${E.c(big.tax)}. The same method works for every rate in the country, once you know which province the sale belongs to.` },
@@ -37,7 +37,7 @@ export default defineGuide({
       { q: 'Can I work backwards from a receipt with a rebated item?', a: `Not with the headline rate. A printed book in Ontario pays only the federal part, so ${E.c(105)} holds ${E.c(book.pre)} and not the ${E.c(K.remove(105, 'ON').pre)} you would get by dividing by ${div('ON', 'en')}. Pick the item in the calculator. On a mixed receipt, work each rate separately: the tax lines on the receipt usually show which is which.` },
     ],
     body: (h) => `
-<h2>The divisor for every province</h2>
+<h2>Reverse HST: the divisor for every province</h2>
 <p>Each divisor comes from the ${h.src('cra_rates', 'rates published by the Canada Revenue Agency')}, plus one. The two last columns show what a total of ${h.c(100)} contains.</p>
 ${h.table(['Province or territory', 'Rate', 'Divide by', 'Price', 'Tax'], rows('en'), `What ${h.c(100)} tax included contains, at ${Y} rates on a regular good or service.`, ['l', 'r', 'r', 'r', 'r'])}
 <h2>The mistake that looks right</h2>
@@ -55,8 +55,8 @@ ${h.mini('taxe', { t: 'Test a Quebec total', p: ['mt'], d: { mo: 'remove', pr: '
     nav: 'Calcul inverse des taxes', card: 'D’un total au prix avant taxes, avec le diviseur de chaque province et une alerte quand un total ne peut pas exister.',
     title: `TPS TVH à l’envers ${Y} : du total au prix, 13 provinces`,
     description: `Taxes à l’envers ${Y} : retrouvez le prix avant taxes à partir d’un total, avec le diviseur de chaque province et chaque taxe sur sa ligne, au cent près.`,
-    h1: `Calcul inverse des taxes en ${Y} : du total au prix`,
-    intro: 'Vous avez un total et il vous faut ce qu’il contient, pour un reçu, une note de frais ou une liste de prix. Entrez le total et la province : le prix et chaque taxe reviennent au cent près.',
+    h1: `Calcul inverse des taxes en ${Y} : la TPS et la TVH à l’envers`,
+    intro: 'Calculer la TPS et la TVH à l’envers, c’est retirer la taxe d’un total. Entrez ce que vous avez payé et la province : vous obtenez le prix avant taxes et chaque taxe, au cent près.',
     resume: `Pour sortir la taxe d'un total, on divise le total par un plus le taux, puis on arrondit au cent. En Ontario, ${F.c(113)} divisés par ${div('ON', 'fr')} donnent ${F.c(b113.pre)} avant taxes et ${F.c(b113.tax)} de TVH. Le diviseur est de ${div('AB', 'fr')} en Alberta et dans les territoires, de ${div('SK', 'fr')} en Saskatchewan, de ${div('BC', 'fr')} en Colombie-Britannique et au Manitoba, de ${div('NS', 'fr')} en Nouvelle-Écosse, de ${div('NB', 'fr')} au Nouveau-Brunswick, à Terre-Neuve-et-Labrador et à l'Île-du-Prince-Édouard, et de ${div('QC', 'fr')} au Québec. L'erreur courante consiste à prendre le taux sur le total : ${F.r(on)} de ${F.c(113)} donnent ${F.c(wrong113)}, soit trop, car la taxe a été perçue sur le prix plus bas. Reste une particularité. Le prix bouge d'un cent alors que le total peut sauter de deux : à tous les taux, certains totaux ne peuvent donc venir d'aucun prix. Notre calculateur trouve le prix exact quand il existe, et le dit quand il n'existe pas.`,
     faqs: [
       { q: 'Comment calculer une taxe à l’envers ?', a: `Divisez le total par un plus le taux de la taxe. À ${F.r(on)}, divisez par ${div('ON', 'fr')} : le résultat est le prix, et l'écart avec le total est la taxe. Sur ${F.c(5650)} en Ontario, on obtient ${F.c(big.pre)} et ${F.c(big.tax)}. La même méthode vaut pour tous les taux du pays, dès que l'on sait à quelle province la vente appartient.` },
@@ -65,7 +65,7 @@ ${h.mini('taxe', { t: 'Test a Quebec total', p: ['mt'], d: { mo: 'remove', pr: '
       { q: 'Peut-on remonter d’un reçu avec un article remboursé ?', a: `Pas avec le taux affiché. Un livre imprimé en Ontario ne paie que la part fédérale : ${F.c(105)} contiennent donc ${F.c(book.pre)}, et non les ${F.c(K.remove(105, 'ON').pre)} qu'on obtiendrait en divisant par ${div('ON', 'fr')}. Choisissez l'article dans le calculateur. Sur un reçu mêlé, traitez chaque taux à part : les lignes de taxes du reçu indiquent en général lequel est lequel.` },
     ],
     body: (h) => `
-<h2>Le diviseur de chaque province</h2>
+<h2>TPS et TVH à l'envers : le diviseur de chaque province</h2>
 <p>Chaque diviseur vient des ${h.src('cra_rates', 'taux publiés par l’Agence du revenu du Canada')}, plus un. Les deux dernières colonnes montrent ce que contient un total de ${h.c(100)}.</p>
 ${h.table(['Province ou territoire', 'Taux', 'Diviser par', 'Prix', 'Taxes'], rows('fr'), `Ce que contiennent ${h.c(100)} taxes comprises, aux taux de ${Y}, pour un bien ou un service courant.`, ['l', 'r', 'r', 'r', 'r'])}
 <h2>L'erreur qui a l'air juste</h2>

@@ -9,7 +9,7 @@ const bc = K.add(100, 'BC'), sk = K.add(100, 'SK'), mb = K.add(100, 'MB'), qc = 
 const toOn = K.place('ON', 300), toAb = K.place('AB', 300);
 const quickS = K.quickRate('AB', 'AB', 'services').rate, quickG = K.quickRate('AB', 'AB', 'goods').rate;
 const th = K.P.smallSupplier.general;
-const budget = K.P.watch.federal_budget;
+const budget = K.P.budget;
 const rows = (l: 'en' | 'fr') => { const f = K.fmt(l); return K.PROVS.map((p) => { const b = K.add(100, p); return [K.prov(p, l), K.taxName(p, l), f.c(K.system(p) === 'hst' ? b.fedTax : b.fedTax), K.system(p) === 'gst' ? f.c(0) : f.c(b.provTax), f.c(b.total)]; }).sort((a, b) => a[0].localeCompare(b[0], l)); };
 
 export default defineGuide({
@@ -40,10 +40,10 @@ ${h.table(['Province or territory', 'Tax', 'Federal part', 'Provincial part', 'T
 <h2>Where a second tax comes after it</h2>
 <p>In four provinces the GST is followed by a tax that the province runs itself: ${h.c(bc.provTax)} of PST on ${h.c(100)} in British Columbia, ${h.c(sk.provTax)} in Saskatchewan, ${h.c(mb.provTax)} of RST in Manitoba and ${h.c(qc.provTax)} of QST in Quebec. None of them is calculated on top of the GST. ${h.src('mb_rst', 'Manitoba')} says so in its rule, and ${h.src('rq_calc', 'Revenu Québec')} says the same of the QST, which is worked out on the price excluding GST. That is why the two lines add up to the combined rate and not to a little more. For the Quebec case, the ${h.a('prov-qc', 'GST and QST page')} goes through the detail.</p>
 ${h.mini('taxe', { t: 'Add or remove GST on any amount', p: ['mo', 'mt'], d: { pr: 'AB', mt: 250 } })}
-<h2>What pays no GST</h2>
+<h2>What pays no GST in Canada</h2>
 <p>The ${h.src('cra_type', 'types of supply')} matter as much as the rate. Basic groceries such as milk, bread and vegetables are zero-rated, while soft drinks, candy and chips are taxable. Long-term residential rentals and most medical services are exempt. The ${h.a('articles', 'taxable items page')} explains the difference, which counts for a business because only zero-rated sales allow input tax credits.</p>
 <h2>If you collect it</h2>
-<p>Below ${h.m(th)} of taxable sales over four quarters, you may stay out of the system: the ${h.a('petit-fournisseur', 'small supplier test')} shows where you stand. Once registered, you remit what you collect minus your credits, or a set share of your sales under the ${h.a('methode-rapide', 'Quick Method')}: ${h.r(quickS)} for a service business and ${h.r(quickG)} for a reseller in a GST-only province. Note that the federal budget announced for ${h.day(budget)} had not been tabled when this page was written. We will re-read these rules after it.</p>
+<p>Below ${h.m(th)} of taxable sales over four quarters, you may stay out of the system: the ${h.a('petit-fournisseur', 'small supplier test')} shows where you stand. Once registered, you remit what you collect minus your credits, or a set share of your sales under the ${h.a('methode-rapide', 'Quick Method')}: ${h.r(quickS)} for a service business and ${h.r(quickG)} for a reseller in a GST-only province. The federal budget of ${h.day(budget)} kept the GST at ${h.r(K.cur('AB').fed)}. It ${h.src('budget2026', 'proposes to exempt')} massage therapy given by a qualifying therapist, for services supplied after that day.</p>
 `,
   },
   fr: {
@@ -72,7 +72,7 @@ ${h.mini('taxe', { t: 'Ajoutez ou enlevez la TPS sur tout montant', p: ['mo', 'm
 <h2>Ce qui ne paie pas de TPS</h2>
 <p>Le ${h.src('cra_type', 'type de fourniture')} compte autant que le taux. L'épicerie de base, comme le lait, le pain et les légumes, est détaxée, alors que les boissons gazeuses, les friandises et les croustilles sont taxables. La location résidentielle de longue durée et la plupart des services médicaux sont exonérés. La ${h.a('articles', 'page des articles taxables')} explique la différence, qui compte pour une entreprise : seules les ventes détaxées ouvrent droit aux crédits de taxe sur les intrants.</p>
 <h2>Si vous la percevez</h2>
-<p>Sous ${h.m(th)} de ventes taxables sur quatre trimestres, vous pouvez rester hors du système : le ${h.a('petit-fournisseur', 'critère du petit fournisseur')} montre où vous en êtes. Une fois inscrit, vous versez ce que vous percevez moins vos crédits, ou une part fixe de vos ventes avec la ${h.a('methode-rapide', 'méthode rapide')} : ${h.r(quickS)} pour une entreprise de services et ${h.r(quickG)} pour un revendeur d'une province qui n'a que la TPS. Le budget fédéral annoncé pour le ${h.day(budget)} n'avait pas été déposé quand cette page a été écrite. Nous relirons ces règles après son dépôt.</p>
+<p>Sous ${h.m(th)} de ventes taxables sur quatre trimestres, vous pouvez rester hors du système : le ${h.a('petit-fournisseur', 'critère du petit fournisseur')} montre où vous en êtes. Une fois inscrit, vous versez ce que vous percevez moins vos crédits, ou une part fixe de vos ventes avec la ${h.a('methode-rapide', 'méthode rapide')} : ${h.r(quickS)} pour une entreprise de services et ${h.r(quickG)} pour un revendeur d'une province qui n'a que la TPS. Le budget fédéral du ${h.day(budget)} a gardé la TPS à ${h.r(K.cur('AB').fed)}. Il ${h.src('budget2026', 'propose d’exonérer')} les massages donnés par un massothérapeute admissible, pour les services fournis après ce jour.</p>
 `,
   },
 });

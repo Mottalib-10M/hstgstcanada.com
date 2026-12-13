@@ -16,7 +16,7 @@ export default defineGuide({
     title: `GST/HST Filing Deadlines ${Y}: Periods and Instalments`,
     description: `GST/HST filing deadlines ${Y}: your reporting period by annual sales, each due date, the June 15 rule for individuals and the instalments due from ${E.m(im)}.`,
     h1: `GST/HST filing deadlines in ${Y}: your period, your dates, your instalments`,
-    intro: 'Enter your annual sales and your net tax for last year and this year. The calculator gives your assigned period, your options and any instalments.',
+    intro: 'GST/HST filing deadlines depend on your yearly sales. Enter your sales and your net tax for last year and this year: the calculator gives your filing period and any instalments.',
     resume: `Your GST/HST filing period comes from your annual taxable sales. At ${E.m(an)} or less, you are assigned an annual period and may choose quarterly or monthly. From there up to ${E.m(qu)}, you are assigned quarterly and may choose monthly. Above ${E.m(qu)}, you file monthly. Monthly and quarterly returns and payments are due one month after the period ends, so March 31 leads to April 30. Annual filers generally have three months after the fiscal year-end. Individuals with business income and a December 31 year-end have a special date: the return by June 15, but any payment by April 30. Listed financial institutions have six months. Annual filers whose net tax reaches ${E.m(im)} in both the previous and current fiscal years must also pay quarterly instalments, usually a quarter of last year's net tax. With ${E.m(4800)} last year, each one is ${E.c(inst.instalment)}.`,
     faqs: [
       { q: 'When is GST/HST due for a sole proprietor?', a: `With business income on a personal return and a December 31 year-end, an annual filer has until June 15 to file but April 30 to pay. Interest applies to a balance left unpaid after April 30, so the June date does not delay the money. If a due date falls on a weekend or holiday, the agency accepts the next business day.` },
@@ -33,7 +33,7 @@ ${h.table(['Annual taxable sales', 'Assigned', 'Options', 'Return and payment du
   [`Over ${h.m(qu)}`, 'Monthly', 'None', 'One month after the month'],
 ], 'Listed financial institutions with annual periods have six months.', ['l', 'l', 'l', 'l'])}
 <p>A new registrant is assigned from its expected sales. The period can be moved up if you want refunds faster, which suits exporters and anyone whose credits usually pass their collections.</p>
-<h2>The dates for a calendar year</h2>
+<h2>GST/HST filing deadlines for a calendar year</h2>
 ${h.table(['Filer', 'Period', 'Due'], [
   ['Monthly', 'March', 'April 30'],
   ['Quarterly', 'January to March', 'April 30'],
@@ -61,7 +61,7 @@ ${h.mini('periode', { t: 'A business just past the annual limit', p: ['mt'], d: 
     title: `Échéances TPS/TVH ${Y} : périodes, dates et acomptes`,
     description: `Échéances TPS/TVH ${Y} : votre période selon vos ventes annuelles, chaque date limite, la règle du 15 juin pour les particuliers et les acomptes dès ${F.m(im)}.`,
     h1: `Les échéances TPS/TVH en ${Y} : votre période, vos dates, vos acomptes`,
-    intro: 'Entrez vos ventes annuelles et votre taxe nette de l’an dernier et de cette année. Le calculateur donne la période attribuée, vos options et vos acomptes éventuels.',
+    intro: 'Les échéances de TPS/TVH dépendent de vos ventes annuelles. Entrez vos ventes et votre taxe nette de l’an dernier et de cette année : le calculateur donne votre période de déclaration et vos acomptes.',
     resume: `Votre période de déclaration de TPS/TVH dépend de vos ventes taxables annuelles. À ${F.m(an)} ou moins, on vous attribue une période annuelle, et vous pouvez choisir la période trimestrielle ou mensuelle. De là jusqu'à ${F.m(qu)}, la période attribuée est trimestrielle, avec l'option mensuelle. Au-delà de ${F.m(qu)}, vous déclarez chaque mois. Les déclarations et paiements mensuels ou trimestriels sont dus un mois après la fin de la période : le 31 mars mène au 30 avril. Les déclarants annuels ont en général trois mois après la fin de l'exercice. Les particuliers qui ont un revenu d'entreprise et un exercice se terminant le 31 décembre ont une date propre : la déclaration au 15 juin, mais tout paiement au 30 avril. Les institutions financières désignées ont six mois. Les déclarants annuels dont la taxe nette atteint ${F.m(im)} pour l'exercice précédent et l'exercice courant versent aussi des acomptes trimestriels, en général le quart de la taxe nette de l'an dernier. Avec ${F.m(4800)} l'an dernier, chacun est de ${F.c(inst.instalment)}.`,
     faqs: [
       { q: 'Quand la TPS/TVH est-elle due pour un travailleur autonome ?', a: `Avec un revenu d'entreprise dans sa déclaration personnelle et un exercice se terminant le 31 décembre, le déclarant annuel a jusqu'au 15 juin pour produire, mais jusqu'au 30 avril pour payer. Des intérêts s'appliquent au solde impayé après le 30 avril : la date de juin ne reporte donc pas le paiement. Si l'échéance tombe un jour férié ou une fin de semaine, l'agence accepte le jour ouvrable suivant.` },
@@ -78,7 +78,7 @@ ${h.table(['Ventes taxables annuelles', 'Période attribuée', 'Options', 'Décl
   [`Plus de ${h.m(qu)}`, 'Mensuelle', 'Aucune', 'Un mois après le mois'],
 ], 'Les institutions financières désignées en période annuelle ont six mois.', ['l', 'l', 'l', 'l'])}
 <p>Un nouvel inscrit reçoit une période d'après ses ventes prévues. Vous pouvez raccourcir la période pour être remboursé plus vite, ce qui convient aux exportateurs et à ceux dont les crédits dépassent habituellement la taxe perçue.</p>
-<h2>Les dates pour une année civile</h2>
+<h2>Les échéances de TPS/TVH pour une année civile</h2>
 ${h.table(['Déclarant', 'Période', 'Échéance'], [
   ['Mensuel', 'Mars', '30 avril'],
   ['Trimestriel', 'Janvier à mars', '30 avril'],

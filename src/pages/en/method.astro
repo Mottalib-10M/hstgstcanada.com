@@ -37,9 +37,7 @@ const back = K.remove(113, 'ON');
     <p>The engine runs through automated tests at each build, including each rate on both sides of its date of change, a round trip in every province and the main published thresholds at the limit, one cent either side. Each figure in the text is drawn from the same file as the calculators, so text and result cannot disagree.</p>
     <h2>What remains to be confirmed</h2>
     <ul>
-      <li>The federal budget is announced for {E.day(P.watch.federal_budget)}. If it changes a GST rule, the rate table and the pages concerned will be updated and dated.</li>
-      <li>Revenu Québec pages refuse automated reading: the figures were read from its published pages through search results, and should be re-read by hand at each update.</li>
-      <li>The phase-out of the new housing rebate was taken from the agency's form and the federal Act, not from the text of the web page.</li>
+      <li>Revenu Québec's website refuses automated reading, and we do not work around it. The QST rate of {E.r(K.cur('QC').prov)} is confirmed by a <Fragment set:html={s('qc_zero', 'Finances Québec bulletin')} /> of May 2026. We have not been able to read these points on Revenu Québec's own pages: the QST rates of the Quick Method ({E.r(P.quick.qst.goods)} and {E.r(P.quick.qst.services)}), its {E.m(P.quick.qst.maxRevenue)} ceiling and {E.m(P.quick.qst.creditBase)} base, the one-step and two-step rates for tills, and the rule on printed books. Check them there before you rely on them.</li>
       <li>Printed books: the agency's notices date from 2014, before later provincial rate changes.</li>
       <li>Quebec has no general exemption for children's clothing in the QST, which we infer from the absence of one in Revenu Québec's lists, not from an explicit statement.</li>
     </ul>

@@ -31,7 +31,7 @@ export default defineGuide({
       { q: 'Do I pay PST on something I order from outside Saskatchewan?', a: `Yes, if it is taxable and used in the province. When an unlicensed supplier outside Saskatchewan collects no PST, you must self-assess and pay it directly to the province. On an ${E.c(800)} order, that comes to ${E.c(importPst)} of PST, on top of the ${E.c(importGst)} of GST a registered seller should already charge. Used goods count too.` },
     ],
     body: (h) => `
-<h2>What the 2017 budget changed</h2>
+<h2>Saskatchewan PST: what the 2017 budget changed</h2>
 <p>Most of what is distinctive about the Saskatchewan tax goes back to one budget. The ${h.src('sk_2017', 'province’s backgrounder')} records three moves: the rate went up one point, the exemption for children's clothing ended, and so did the one for restaurant meals and snack foods, both from April 1, 2017.</p>
 ${h.table(['Period', 'PST', 'With GST', `Bill on ${h.c(100)}`], [
   [`Before ${h.day(hike)}`, h.r(oldP.prov), h.r(K.rateAt('SK', 0)), h.c(old100.total)],
@@ -64,7 +64,7 @@ ${h.mini('taxe', { t: 'Price an item in Saskatchewan', p: ['mt', 'ar'], d: { pr:
       { q: 'Dois-je payer la TVP sur un achat fait hors de la Saskatchewan ?', a: `Oui, s'il est taxable et utilisé dans la province. Quand un fournisseur sans permis situé à l'extérieur ne perçoit pas la TVP, vous devez l'autocotiser et la payer directement à la province. Sur une commande de ${F.c(800)}, cela fait ${F.c(importPst)} de TVP, en plus des ${F.c(importGst)} de TPS qu'un vendeur inscrit doit déjà facturer. Les biens usagés comptent aussi.` },
     ],
     body: (h) => `
-<h2>Ce que le budget de 2017 a changé</h2>
+<h2>TVP en Saskatchewan : ce que le budget de 2017 a changé</h2>
 <p>L'essentiel de ce qui distingue la taxe de la Saskatchewan remonte à un seul budget. Le ${h.src('sk_2017', 'document d’information de la province')} consigne trois mesures : le taux a monté d'un point, l'exemption des vêtements d'enfants a pris fin, et celle des repas au restaurant et des grignotines aussi, les deux au 1er avril 2017.</p>
 ${h.table(['Période', 'TVP', 'Avec la TPS', `Facture sur ${h.c(100)}`], [
   [`Avant le ${h.day(hike)}`, h.r(oldP.prov), h.r(K.rateAt('SK', 0)), h.c(old100.total)],

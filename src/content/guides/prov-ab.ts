@@ -31,7 +31,7 @@ export default defineGuide({
       { q: 'What is the tax on a hotel in Alberta?', a: `A hotel room carries ${E.r(rate)} GST and a tourism levy, which the province sets at ${E.r(LEVY)} of the purchase price for accommodation booked after March 31, 2026. The earlier ${E.r(LEVY_OLD)} rate still applies to older bookings. Hotels, residential hosts and some online brokers collect it. The calculator on this page covers the GST only.` },
     ],
     body: (h) => `
-<h2>The simplest sum in Canada</h2>
+<h2>GST in Alberta: the simplest sum in Canada</h2>
 <p>The ${h.src('cra_rates', 'federal rate table')} gives Alberta ${h.r(rate)} and no provincial part.  No second line, no rebate list and no province-specific exemptions to learn: what is zero-rated federally, such as basic groceries, pays nothing, and the rest pays ${h.r(rate)}.</p>
 <h2>When an Alberta business charges more than ${h.r(rate)}</h2>
 <p>This is where people go wrong. Rates follow the customer, under the ${h.src('cra_place', 'place-of-supply rules')}. A Calgary firm invoicing a ${h.c(2000)} job or shipment owes a different tax depending on where the invoice goes:</p>
@@ -67,7 +67,7 @@ ${h.mini('lieu', { t: 'What does your Alberta firm charge?', p: ['pr', 'mt'], d:
       { q: 'Quelle est la taxe sur un hôtel en Alberta ?', a: `Une chambre d'hôtel porte ${F.r(rate)} de TPS et une taxe de tourisme, que la province fixe à ${F.r(LEVY)} du prix pour l'hébergement réservé après le 31 mars 2026. L'ancien taux de ${F.r(LEVY_OLD)} vaut encore pour les réservations antérieures. Les hôtels, les hôtes résidentiels et certains courtiers en ligne la perçoivent. Le calculateur de cette page ne traite que la TPS.` },
     ],
     body: (h) => `
-<h2>Le calcul le plus simple du Canada</h2>
+<h2>TPS en Alberta : le calcul le plus simple du Canada</h2>
 <p>Le ${h.src('cra_rates', 'tableau fédéral des taux')} donne à l'Alberta ${h.r(rate)} et aucune part provinciale.  Ni deuxième ligne, ni liste de remboursements, ni exemption provinciale à retenir : ce qui est détaxé au fédéral, comme l'épicerie de base, ne paie rien, et le reste paie ${h.r(rate)}.</p>
 <h2>Quand une entreprise albertaine facture plus de ${h.r(rate)}</h2>
 <p>C'est là que l'erreur se produit. Les taux suivent le client, selon les ${h.src('cra_place', 'règles du lieu de fourniture')}. Une entreprise de Calgary qui facture un travail ou un envoi de ${h.c(2000)} doit une taxe différente selon la destination :</p>

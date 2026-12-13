@@ -20,7 +20,7 @@ export default defineGuide({
     title: `HST PEI ${Y}: ${E.r(rate)} Calculator, Kids and Books at ${E.r(c.fed)}`,
     description: `HST Prince Edward Island ${Y}: add or remove ${E.r(rate)}, and see how children's clothing, footwear and books come down to ${E.r(c.fed)} at the till. Free, no sign-up asked.`,
     h1: `HST in Prince Edward Island in ${Y}: ${E.r(rate)}, or ${E.r(c.fed)} on some items`,
-    intro: 'The rate depends on the item more than on the store. Choose what you bought: the calculator applies the provincial rebate where it exists and gives the tax in either direction.',
+    intro: 'In PEI, the HST you pay depends on the item. Choose what you bought: the calculator applies the provincial rebate when there is one, and works in both directions.',
     resume: `Prince Edward Island charges ${E.r(rate)} of Harmonized Sales Tax in ${Y}: ${E.r(c.fed)} federal and ${E.r(c.prov)} provincial, since ${E.day(since)}. Before that the rate was ${E.r(old)}. On ${E.c(50)} before tax, you pay ${E.c(a50.tax)} of HST and ${E.c(a50.total)} in all, and a total of ${E.c(92)} comes from a price of ${E.c(back.pre)}. The same trip to the shops can mix three rates. Children's clothing and footwear and printed books get the provincial part back at the till, so they pay ${E.r(c.fed)}. Basic groceries pay nothing. Almost everything else pays the full rate, including restaurant meals and diapers, which Nova Scotia and Ontario rebate but the Island does not. A receipt with several lines is therefore not a simple 15% of the total, and this page shows how to check one.`,
     faqs: [
       { q: 'What is the HST rate in PEI?', a: `It is ${E.r(rate)} in ${Y}, including ${E.r(c.fed)} federal and ${E.r(c.prov)} provincial. The rate took effect on ${E.day(since)}; it was ${E.r(old)} from ${E.day(first)} to ${E.day(lastOld)}. Prince Edward Island has no separate provincial sales tax, so one HST line appears on a receipt, and it may cover items taxed at different effective rates.` },
@@ -28,7 +28,7 @@ export default defineGuide({
       { q: 'Why does my PEI receipt not come to exactly 15% tax?', a: `Most likely it mixes items. Groceries such as milk and bread are zero-rated, and books and children's clothes normally pay ${E.r(c.fed)}, so the total tax is lower than ${E.r(rate)} of the bill. A cent of difference on a single line can also come from rounding. Check each line with the calculator, choosing the item type.` },
     ],
     body: (h) => `
-<h2>A real basket, line by line</h2>
+<h2>PEI HST on a real basket, line by line</h2>
 <p>Take one trip to a Charlottetown shopping centre. The rate on the sign is ${h.r(rate)}, yet four items end up with three different results, following the ${h.src('cra_type', 'type of supply')} and the provincial rebates.</p>
 ${h.table(['Item', 'Price', 'Rate paid', 'Tax', 'Total'], [
   ['Child’s running shoes', h.c(70), h.r(c.fed), h.c(shoes.tax), h.c(shoes.total)],
@@ -53,7 +53,7 @@ ${h.mini('taxe', { t: 'Your item on the Island', p: ['mt', 'ar'], d: { pr: 'PE',
     title: `TVH Île-du-Prince-Édouard ${Y} : ${F.r(rate)}, enfants à ${F.r(c.fed)}`,
     description: `TVH Île-du-Prince-Édouard ${Y} : ajoutez ou enlevez ${F.r(rate)}, et voyez les vêtements, chaussures d’enfants et livres passer à ${F.r(c.fed)} à la caisse. Gratuit, sans compte.`,
     h1: `La TVH à l’Île-du-Prince-Édouard en ${Y} : ${F.r(rate)}, ou ${F.r(c.fed)} sur certains articles`,
-    intro: 'Le taux dépend de l’article plus que du magasin. Choisissez ce que vous avez acheté : le calculateur applique le remboursement provincial s’il existe et donne la taxe dans les deux sens.',
+    intro: 'À l’Île-du-Prince-Édouard, la TVH payée dépend de l’article. Choisissez ce que vous avez acheté : le calculateur applique le remboursement provincial s’il existe, dans les deux sens.',
     resume: `L'Île-du-Prince-Édouard applique une taxe de vente harmonisée de ${F.r(rate)} en ${Y} : ${F.r(c.fed)} au fédéral et ${F.r(c.prov)} à la province, depuis le ${F.day(since)}. Auparavant, le taux était de ${F.r(old)}. Sur ${F.c(50)} avant taxes, vous payez ${F.c(a50.tax)} de TVH et ${F.c(a50.total)} en tout, et un total de ${F.c(92)} vient d'un prix de ${F.c(back.pre)}. Une même sortie au magasin peut mêler trois taux. Les vêtements et chaussures d'enfants et les livres imprimés récupèrent la part provinciale à la caisse : ils paient ${F.r(c.fed)}. L'épicerie de base ne paie rien. Presque tout le reste paie le plein taux, y compris les repas au restaurant et les couches, que la Nouvelle-Écosse et l'Ontario remboursent mais pas l'Île. Un reçu de plusieurs lignes n'est donc pas un simple 15 % du total, et cette page montre comment le vérifier.`,
     faqs: [
       { q: 'Quel est le taux de la TVH à l’Île-du-Prince-Édouard ?', a: `Il est de ${F.r(rate)} en ${Y}, dont ${F.r(c.fed)} au fédéral et ${F.r(c.prov)} à la province. Ce taux est entré en vigueur le ${F.day(since)} ; il était de ${F.r(old)} du ${F.day(first)} au ${F.day(lastOld)}. L'Île n'a pas de taxe de vente provinciale distincte : une seule ligne de TVH figure sur un reçu, et elle peut couvrir des articles à des taux effectifs différents.` },
@@ -61,7 +61,7 @@ ${h.mini('taxe', { t: 'Your item on the Island', p: ['mt', 'ar'], d: { pr: 'PE',
       { q: 'Pourquoi mon reçu de l’Île ne donne-t-il pas exactement 15 % de taxe ?', a: `Il mêle sans doute plusieurs articles. L'épicerie comme le lait et le pain est détaxée, et les livres et vêtements d'enfants paient normalement ${F.r(c.fed)} : la taxe totale est donc inférieure à ${F.r(rate)} de la facture. Un cent d'écart sur une ligne peut aussi venir de l'arrondi. Vérifiez chaque ligne avec le calculateur, en choisissant le type d'article.` },
     ],
     body: (h) => `
-<h2>Un vrai panier, ligne par ligne</h2>
+<h2>TVH à l'Île-du-Prince-Édouard : un vrai panier, ligne par ligne</h2>
 <p>Prenons une sortie dans un centre commercial de Charlottetown. Le taux affiché est de ${h.r(rate)}, et pourtant quatre articles donnent trois résultats différents, selon le ${h.src('cra_type', 'type de fourniture')} et les remboursements provinciaux.</p>
 ${h.table(['Article', 'Prix', 'Taux payé', 'Taxe', 'Total'], [
   ['Espadrilles d’enfant', h.c(70), h.r(c.fed), h.c(shoes.tax), h.c(shoes.total)],

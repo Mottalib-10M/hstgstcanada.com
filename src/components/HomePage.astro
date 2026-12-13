@@ -26,12 +26,13 @@ const rows = [...K.PROVS].sort((a, b) => K.prov(a, lang).localeCompare(K.prov(b,
 });
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
-  <header class="mb-4">
-    <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
-    <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
-    <p class="mt-1 text-sm text-navy-600"><a href={route('method', lang)} class="underline">{fr ? 'Méthode de calcul' : 'How we calculate'}</a> · <a href={route('about', lang)} class="underline">{fr ? 'Qui publie ce site' : 'Who publishes this site'}</a></p>
-  </header>
-  <div data-outil data-chrome><Tool kind="taxe" lang={lang} idPrefix="home" /></div>
+  <section slot="hero" class="bg-accent-500">
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-4">
+      <h1 class="text-[1.7rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-white sm:text-lg">{x.intro}</p>
+      <div data-outil data-chrome class="mt-4 rounded-xl border-t-[6px] border-accent-900 bg-white text-navy-900"><Tool kind="taxe" lang={lang} idPrefix="home" /></div>
+    </div>
+  </section>
   <dl data-chrome class="limits my-6 text-sm">
     {x.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
   </dl>

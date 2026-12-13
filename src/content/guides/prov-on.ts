@@ -28,7 +28,7 @@ export default defineGuide({
       { q: 'Why was I only charged 5% on a coffee and a muffin in Ontario?', a: `Prepared food and drinks get Ontario's rebate when the qualifying items together cost ${E.c(reb)} or less before tax, so only the ${E.r(c.fed)} federal part remains. One cent over and the full ${E.r(rate)} applies to the whole order. Other goods in the same purchase, such as groceries, do not count toward that limit. Alcohol never qualifies.` },
     ],
     body: (h) => `
-<h2>One tax, two parts</h2>
+<h2>Ontario HST: one tax, two parts</h2>
 <p>Since the province moved to harmonization, a sale in Ontario carries one tax rather than two. The ${h.src('cra_rates', 'Canada Revenue Agency rates table')} lists ${h.r(rate)} for Ontario. The split only matters in a few places: on the rebates below, in a business's accounting when goods cross a provincial line, and when you explain a receipt. For almost everyone, the sum to remember is the total rate.</p>
 <p>The tax is worked out on the price before tax and rounded to the nearest cent. On ${h.c(250)}, the HST is ${h.c(a250.tax)} and the bill is ${h.c(a250.total)}. Because there is one tax and one rounding, an amount worked out backwards always returns to the same price, which is not true in Quebec, where two taxes are rounded separately (see the ${h.a('prov-qc', 'Quebec page')}).</p>
 <h2>Six items that pay ${h.r(c.fed)} instead of ${h.r(rate)}</h2>
@@ -63,7 +63,7 @@ ${h.mini('taxe', { t: 'Try the limit on prepared food', p: ['mt', 'ar'], d: { pr
       { q: 'Pourquoi n’ai-je payé que 5 % sur un café et un muffin en Ontario ?', a: `Les aliments et boissons préparés bénéficient du remboursement de l'Ontario quand les articles admissibles coûtent ensemble ${F.c(reb)} ou moins avant taxes : seule la part fédérale de ${F.r(c.fed)} reste. Un cent de plus et le plein taux de ${F.r(rate)} s'applique à toute la commande. Les autres biens du même achat, comme l'épicerie, ne comptent pas dans cette limite. L'alcool n'y a jamais droit.` },
     ],
     body: (h) => `
-<h2>Une seule taxe, deux parts</h2>
+<h2>TVH en Ontario : une seule taxe, deux parts</h2>
 <p>Depuis l'harmonisation, une vente en Ontario porte une seule taxe et non deux. Le ${h.src('cra_rates', 'tableau des taux de l’Agence du revenu du Canada')} indique ${h.r(rate)} pour l'Ontario. Le partage ne compte qu'à quelques endroits : pour les remboursements ci-dessous, dans la comptabilité d'une entreprise quand des biens franchissent une frontière provinciale, et pour expliquer un reçu. Pour presque tout le monde, le chiffre à retenir est le taux total.</p>
 <p>La taxe se calcule sur le prix avant taxes et s'arrondit au cent le plus proche. Sur ${h.c(250)}, la TVH est de ${h.c(a250.tax)} et la facture de ${h.c(a250.total)}. Comme il n'y a qu'une taxe et qu'un arrondi, un montant calculé à l'envers revient toujours au même prix, ce qui n'est pas vrai au Québec, où deux taxes s'arrondissent séparément (voir la ${h.a('prov-qc', 'page du Québec')}).</p>
 <h2>Six articles qui paient ${h.r(c.fed)} au lieu de ${h.r(rate)}</h2>

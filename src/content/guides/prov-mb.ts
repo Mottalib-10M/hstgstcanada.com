@@ -32,7 +32,7 @@ export default defineGuide({
       { q: 'Is children’s clothing exempt from RST in Manitoba?', a: `Yes, up to ${E.c(lim)} an item, if it falls within the children's size ranges in the provincial schedule. Larger sizes also qualify when the buyer certifies in writing that the item is for a child aged 14 or under. Above ${E.c(lim)} the item is taxable in full, and a set such as a suit counts as a single item.` },
     ],
     body: (h) => `
-<h2>Three periods since 2013</h2>
+<h2>Manitoba PST (RST): three periods since 2013</h2>
 <p>The ${h.src('mb_rst', 'province’s tax page')} gives the current general rate. Earlier invoices need more care, because the rate rose and then came back down within a decade.</p>
 ${h.table(['From', 'RST', 'With GST', `Bill on ${h.c(100)}`], ps.map((x, i) => [h.day(x.from), h.r(x.prov), h.r(K.rateAt('MB', i)), h.c(K.add(100, 'MB', 'standard', i).total)]).reverse(), 'General rate by date. The first line starts where the federal rate table starts, not when the rate began.', ['l', 'r', 'r', 'r'])}
 <p>The increase came with the ${h.src('mb_2013', '2013 budget')}, and the cut with the 2019 one. ${h.src('mb_1901', 'Notice RST 19-01')} sets out the transition: goods purchased after June 30, 2019 pay the lower rate, and services follow their own date rules. So a ${h.c(100)} invoice from 2018 totals ${h.c(past.total)}, not ${h.c(a100.total)}.</p>
@@ -61,7 +61,7 @@ ${h.mini('taxe', { t: 'An invoice from the years at the higher rate', p: ['mt', 
       { q: 'Les vêtements d’enfants sont-ils exemptés au Manitoba ?', a: `Oui, jusqu'à ${F.c(lim)} par article, s'ils entrent dans les tailles pour enfants de l'annexe provinciale. Les tailles plus grandes y ont aussi droit si l'acheteur atteste par écrit que l'article est pour un enfant de 14 ans ou moins. Au-dessus de ${F.c(lim)}, l'article est taxable en entier, et un ensemble, comme un complet, compte pour un seul article.` },
     ],
     body: (h) => `
-<h2>Trois périodes depuis 2013</h2>
+<h2>TVD au Manitoba : trois périodes depuis 2013</h2>
 <p>La ${h.src('mb_rst', 'page fiscale de la province')} donne le taux général actuel. Les factures anciennes demandent plus d'attention, car le taux a monté, puis est redescendu en moins de dix ans.</p>
 ${h.table(['Depuis le', 'TVD', 'Avec la TPS', `Facture sur ${h.c(100)}`], ps.map((x, i) => [h.day(x.from), h.r(x.prov), h.r(K.rateAt('MB', i)), h.c(K.add(100, 'MB', 'standard', i).total)]).reverse(), 'Taux général par date. La première ligne commence où commence le tableau fédéral des taux, et non à l’entrée en vigueur du taux.', ['l', 'r', 'r', 'r'])}
 <p>La hausse vient du ${h.src('mb_2013', 'budget de 2013')} et la baisse de celui de 2019. L'${h.src('mb_1901', 'avis RST 19-01')} précise la transition : les biens achetés après le 30 juin 2019 paient le taux réduit, et les services suivent leurs propres règles de date. Une facture de ${h.c(100)} de 2018 totalise donc ${h.c(past.total)}, et non ${h.c(a100.total)}.</p>

@@ -17,7 +17,7 @@ export default defineGuide({
     title: `Place of Supply GST/HST ${Y}: Rate for Out-of-Province Sales`,
     description: `Place of supply GST/HST ${Y}: the rate to charge a customer in another province, for goods, services, in-person work and real property, from ${E.r(gst)} to ${E.r(nb)}.`,
     h1: `GST/HST place of supply in ${Y}: which rate to charge another province`,
-    intro: 'Pick your province, your customer’s and what you are selling. The calculator gives the federal tax to charge and the rule behind it.',
+    intro: 'The GST/HST place of supply decides which rate you charge. Pick your province, your customer’s and what you sell: the calculator gives the rate and the rule behind it.',
     resume: `A registered business does not charge the rate of its own province. It charges the rate of the place of supply, which for most sales means where the customer or the goods end up. An Alberta company that ships ${E.c(1000)} of goods to Toronto charges ${E.r(on)} HST, so ${E.c(toON.tax)}, and the same shipment to Halifax carries ${E.r(ns)}, so ${E.c(toNS.tax)}. Sent to Calgary, Winnipeg or Montreal, it carries ${E.r(gst)} GST, so ${E.c(toAB.tax)}. Goods follow the delivery province. Services generally follow the customer address you obtain in the normal course of business. In-person services follow the province where they are mainly performed, and real property follows its location. Provincial sales taxes in British Columbia, Saskatchewan, Manitoba and Quebec are separate systems with their own registration rules, which the calculator flags without assuming you are registered there.`,
     faqs: [
       { q: 'What tax do I charge a customer in another province?', a: `Charge the rate of the place of supply, not your home rate. For goods that is the delivery province, and for most services it is the province of the customer's address. A business in Ontario selling to Alberta charges ${E.r(gst)} GST, and a business in Alberta selling to Ontario charges ${E.r(on)} HST. You must be registered for GST/HST for this to apply.` },
@@ -26,7 +26,7 @@ export default defineGuide({
       { q: 'Does a customer pay tax if an out-of-province seller charged too little?', a: `Possibly. Some purchasers must self-assess the provincial part of HST on goods, services or intangible property acquired elsewhere and used in a participating province with a higher rate. The agency sets a ${E.m(assess)} monthly threshold for this, and registered businesses that use the purchase at least 90% in commercial activities are generally out of the rule.` },
     ],
     body: (h) => `
-<h2>The seller's province does not set the rate</h2>
+<h2>GST/HST place of supply: the seller's province does not set the rate</h2>
 <p>This is the point most invoices get wrong. Canada has three levels of federal tax on the same sale: ${h.r(gst)} in non-participating provinces and territories, and the HST rates of ${h.r(on)}, ${h.r(ns)} or ${h.r(nb)} in participating ones. The ${h.src('cra_place', 'place-of-supply rules')} say which applies, and they turn on where the sale ends up.</p>
 ${h.table(['Customer or delivery in', 'Federal tax to charge', `On ${h.c(1000)}`, 'Separate provincial tax'], [
   [K.prov('ON', 'en'), `${h.r(on)} HST`, h.c(toON.tax), 'None'],
@@ -54,7 +54,7 @@ ${h.mini('lieu', { t: 'A consultant billing a client in another province', p: ['
     title: `Lieu de fourniture TPS/TVH ${Y} : taux hors province`,
     description: `Lieu de fourniture TPS/TVH ${Y} : le taux à facturer à un client d'une autre province, pour un bien, un service, en personne ou un immeuble, de ${F.r(gst)} à ${F.r(nb)}.`,
     h1: `Le lieu de fourniture TPS/TVH en ${Y} : quel taux facturer hors province`,
-    intro: 'Choisissez votre province, celle du client et ce que vous vendez. Le calculateur donne la taxe fédérale à facturer et la règle qui la fonde.',
+    intro: 'Le lieu de fourniture décide du taux de TPS/TVH à facturer. Choisissez votre province, celle du client et ce que vous vendez : le calculateur donne le taux et la règle.',
     resume: `Une entreprise inscrite ne facture pas le taux de sa propre province. Elle facture celui du lieu de fourniture, c'est-à-dire, pour la plupart des ventes, là où aboutissent le client ou les biens. Une société albertaine qui expédie ${F.c(1000)} de marchandises à Toronto facture ${F.r(on)} de TVH, soit ${F.c(toON.tax)}, et le même envoi à Halifax porte ${F.r(ns)}, soit ${F.c(toNS.tax)}. Envoyé à Calgary, à Winnipeg ou à Montréal, il porte ${F.r(gst)} de TPS, soit ${F.c(toAB.tax)}. Un bien suit la province de livraison. Un service suit en général l'adresse du client obtenue dans le cours normal des activités. Un service en personne suit la province où il est surtout rendu, et un immeuble suit son emplacement. Les taxes provinciales de la Colombie-Britannique, de la Saskatchewan, du Manitoba et du Québec sont des régimes distincts, avec leurs propres règles d'inscription : le calculateur les signale sans supposer que vous y êtes inscrit.`,
     faqs: [
       { q: 'Je vends dans une autre province : quel taux appliquer ?', a: `Facturez le taux du lieu de fourniture, pas celui de chez vous. Pour un bien, c'est la province de livraison ; pour la plupart des services, celle de l'adresse du client. Une entreprise de l'Ontario qui vend en Alberta facture ${F.r(gst)} de TPS, et une entreprise de l'Alberta qui vend en Ontario facture ${F.r(on)} de TVH. Cela suppose d'être inscrit à la TPS/TVH.` },
@@ -63,7 +63,7 @@ ${h.mini('lieu', { t: 'A consultant billing a client in another province', p: ['
       { q: 'L’acheteur doit-il payer si le vendeur hors province a trop peu facturé ?', a: `C'est possible. Certains acheteurs doivent autocotiser la part provinciale de la TVH sur des biens, services ou biens incorporels acquis ailleurs et utilisés dans une province participante à taux plus élevé. L'agence prévoit un seuil mensuel de ${F.m(assess)}, et les inscrits qui utilisent l'achat à 90 % au moins dans leurs activités commerciales échappent en général à cette règle.` },
     ],
     body: (h) => `
-<h2>La province du vendeur ne fixe pas le taux</h2>
+<h2>Lieu de fourniture et TPS/TVH : la province du vendeur ne fixe pas le taux</h2>
 <p>C'est l'erreur la plus courante sur les factures. Le Canada connaît plusieurs niveaux de taxe fédérale sur une même vente : ${h.r(gst)} dans les provinces et territoires non participants, et les taux de TVH de ${h.r(on)}, ${h.r(ns)} ou ${h.r(nb)} dans les provinces participantes. Les ${h.src('cra_place', 'règles du lieu de fourniture')} disent lequel s'applique, et tout dépend de l'endroit où la vente aboutit.</p>
 ${h.table(['Client ou livraison', 'Taxe fédérale à facturer', `Sur ${h.c(1000)}`, 'Taxe provinciale distincte'], [
   [K.prov('ON', 'fr'), `${h.r(on)} de TVH`, h.c(toON.tax), 'Aucune'],

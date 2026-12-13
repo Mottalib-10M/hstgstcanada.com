@@ -1,0 +1,6 @@
+[
+  { "page": "/en/", "chiffre": "PST, RST, QST and HST rates for 2027: provincial budgets", "source": "Provincial budgets, February to April 2027", "relireLe": "2027-03-01" },
+  { "page": "/fr/", "chiffre": "Taux de TVP, TVD, TVQ et TVH de 2027 : budgets provinciaux", "source": "Budgets provinciaux, février à avril 2027", "relireLe": "2027-03-01" },
+  { "page": "/en/quebec-gst-qst-calculator/", "chiffre": "Return of the QST on certain grocery products", "source": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2026-8.pdf", "relireLe": "2027-02-15" },
+  { "page": "/fr/calcul-tps-tvq-quebec/", "chiffre": "Retour de la TVQ sur certains produits d'épicerie", "source": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-8.pdf", "relireLe": "2027-02-15" }
+]

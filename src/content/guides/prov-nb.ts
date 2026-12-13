@@ -27,7 +27,7 @@ export default defineGuide({
       { q: 'Is children’s clothing taxed in New Brunswick?', a: `Yes, at the full ${E.r(rate)}. The point-of-sale rebate on children's clothing and footwear exists in Ontario, Nova Scotia and Prince Edward Island, not in New Brunswick. On a ${E.c(100)} purchase, that means ${E.c(kid.tax)} of tax here against ${E.c(kidNS.tax)} in Nova Scotia.` },
     ],
     body: (h) => `
-<h2>The rate on a sale depends on where it goes</h2>
+<h2>New Brunswick HST: the rate depends on where the sale goes</h2>
 <p>A store in Moncton charges ${h.r(rate)} at its own counter. Once it ships, the ${h.src('cra_place', 'place-of-supply rules')} take over: for goods, the place of supply is the province of delivery. A firm near either border meets this every week.</p>
 ${h.table(['Delivered to', 'Tax charged', `On ${h.c(1000)}`], [
   [K.prov('NB', 'en'), `HST ${h.r(home.rate)}`, h.c(home.tax)],
@@ -61,7 +61,7 @@ ${h.mini('lieu', { t: 'Your sale from New Brunswick', p: ['pr', 'mt'], d: { de: 
       { q: 'Les vêtements d’enfants sont-ils taxés au Nouveau-Brunswick ?', a: `Oui, au plein taux de ${F.r(rate)}. Le remboursement au point de vente sur les vêtements et chaussures d'enfants existe en Ontario, en Nouvelle-Écosse et à l'Île-du-Prince-Édouard, mais pas au Nouveau-Brunswick. Sur un achat de ${F.c(100)}, cela fait ${F.c(kid.tax)} de taxe ici contre ${F.c(kidNS.tax)} en Nouvelle-Écosse.` },
     ],
     body: (h) => `
-<h2>Le taux d'une vente dépend de sa destination</h2>
+<h2>TVH au Nouveau-Brunswick : le taux dépend de la destination</h2>
 <p>Un commerce de Moncton facture ${h.r(rate)} à son propre comptoir. Dès qu'il expédie, les ${h.src('cra_place', 'règles du lieu de fourniture')} prennent le relais : pour un bien, le lieu de fourniture est la province de livraison. Une entreprise près de l'une ou l'autre frontière rencontre le cas chaque semaine.</p>
 ${h.table(['Livré à', 'Taxe facturée', `Sur ${h.c(1000)}`], [
   [K.prov('NB', 'fr'), `TVH ${h.r(home.rate)}`, h.c(home.tax)],

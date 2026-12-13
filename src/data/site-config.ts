@@ -10,7 +10,10 @@ export const CURRENCY = 'CAD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-01';
+/** Date du dernier vrai changement du contenu, écrite par scripts/date-maj.mjs avant chaque build (IV.8.2). Jamais à la main. */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Variante de squelette 1-3 (place de la FAQ et des sources) : accueils ≤ 30 % de blocs communs (check-regles). */
+export const TRAME_VARIANTE = 1;
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of Canadian sales tax calculators built on the rates published by the Canada Revenue Agency, Revenu Québec and the provinces", "fr": "Éditeur indépendant de calculateurs de taxes de vente canadiennes construits sur les taux publiés par l'Agence du revenu du Canada, Revenu Québec et les provinces"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners maintains one dated table of GST, HST, PST, RST and QST rates for all thirteen provinces and territories, back to April 1, 2013, and runs every calculator on this site from it: adding tax, removing tax from a total, the rate for an out-of-province sale, the small supplier test and the Quick Method. Each rate is checked against the Canada Revenue Agency, Revenu Québec and provincial finance pages. Nothing is sold and no e-mail is asked for.", "fr": "Radif Partners tient un seul tableau daté des taux de TPS, TVH, TVP, TVD et TVQ pour les treize provinces et territoires, depuis le 1er avril 2013, et en tire tous les calculateurs du site : ajouter la taxe, l'enlever d'un total, le taux d'une vente hors province, le critère du petit fournisseur et la méthode rapide. Chaque taux est vérifié auprès de l'Agence du revenu du Canada, de Revenu Québec et des ministères provinciaux des Finances. Rien n'est vendu et aucun courriel n'est demandé."};
@@ -31,7 +34,7 @@ export const CONSENT_MODE: 'opt-in' | 'notice' | 'none' = 'none';
  *  avec cookies _ga / _ga_<ID> (390 jours), sans bandeau, publicité refusée. Créée par
  *  `seo-platform/scripts/create-ga4.ts accounts/372759688` (RECETTE §15.3, étape 15), puis
  *  pages légales régénérées : `python3 scripts/gen-legal-pages.py .`. Vide = pas de GA4. */
-export const GA4_ID = '';
+export const GA4_ID = 'G-KBR1C4FM8E';
 /** Projet Microsoft Clarity (compte amradif), chargé sans cookie. Vide = aucune mesure. */
 export const CLARITY_ID = '';
 export const INDEXNOW_KEY = '3603003408c5ec001f1227419887735d';

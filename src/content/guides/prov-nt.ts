@@ -22,7 +22,7 @@ export default defineGuide({
     title: `GST Northwest Territories ${Y}: ${E.r(rate)} and Service Bills`,
     description: `GST Northwest Territories ${Y}: ${E.r(rate)} with no territorial sales tax. Add or remove it, and see what a contractor or consultant bills a client elsewhere in Canada.`,
     h1: `GST in the Northwest Territories in ${Y}: ${E.r(rate)} on goods and services`,
-    intro: 'A price here carries the federal rate only. The calculator works in both directions; the page deals with what most searches here turn on, services billed in or out of the territory.',
+    intro: 'In the Northwest Territories, a price carries only the GST. Enter a price to add it or a total to take it out. The page also explains which rate to put on a service invoice.',
     resume: `The Northwest Territories charge only the federal Goods and Services Tax in ${Y}, at ${E.r(rate)}. The Canada Revenue Agency's table shows no territorial sales tax. On ${E.c(500)}, that means ${E.c(a500.tax)} of tax and ${E.c(a500.total)} in all, and an invoice of ${E.c(1050)} holds ${E.c(back.pre)} before tax. Much of the work done here is billed across borders, by engineers, consultants and contractors, so the rule that matters is the one for services. It generally follows the customer's address obtained in the normal course of business. A Yellowknife consultant who bills an Ontario client ${E.c(fee)} charges ${E.c(on.tax)} of HST, while a Toronto firm billing a Yellowknife client charges ${E.c(nt.tax)} of GST. In-person services and work on real property follow where the work takes place, not the address on the invoice.`,
     faqs: [
       { q: 'What is the sales tax in Yellowknife?', a: `It is ${E.r(rate)}, the federal GST, as everywhere in the Northwest Territories. The Canada Revenue Agency's rates table lists no territorial sales tax. A ${E.c(100)} purchase costs ${E.c(K.add(100, 'NT').total)}. Basic groceries are zero-rated and pay nothing, and exempt supplies, such as most residential rentals of a month or longer, carry no GST either.` },
@@ -30,7 +30,7 @@ export default defineGuide({
       { q: 'Can a Northwest Territories business recover HST paid in Ontario?', a: `Yes, generally. A registered business can claim an input tax credit on the HST it pays on purchases for its taxable activities, so the higher rate is not a final cost. A ${E.c(1130)} supply bought in Ontario returns ${E.c(buy.itc)}. Provincial sales tax paid in British Columbia, Saskatchewan or Manitoba is different: it does not come back through this credit.` },
     ],
     body: (h) => `
-<h2>Which rate goes on a service invoice</h2>
+<h2>GST in the Northwest Territories: the rate on a service invoice</h2>
 <p>The ${h.src('cra_place', 'place-of-supply page')} separates three kinds of service, and only one of them looks at the customer's address.</p>
 ${h.table(['Kind of service', 'What decides the rate', 'Example, from Yellowknife'], [
   ['Advisory, consulting, professional', 'The customer’s address obtained in the normal course of business', `A report for an Ontario client: ${h.r(on.rate)}`],
@@ -66,7 +66,7 @@ ${h.mini('lieu', { t: 'Bill a client elsewhere', p: ['pr', 'mt'], d: { de: 'NT',
     title: `TPS Territoires du Nord-Ouest ${Y} : ${F.r(rate)} et services`,
     description: `TPS Territoires du Nord-Ouest ${Y} : ${F.r(rate)} sans taxe territoriale. Ajoutez-la ou enlevez-la, et voyez ce qu’un consultant facture à ses clients ailleurs.`,
     h1: `La TPS aux Territoires du Nord-Ouest en ${Y} : ${F.r(rate)} sur les biens et les services`,
-    intro: 'Un prix ici ne porte que le taux fédéral. Le calculateur marche dans les deux sens ; la page traite de ce qui préoccupe le plus ici, les services facturés vers le territoire ou depuis celui-ci.',
+    intro: 'Dans les Territoires du Nord-Ouest, un prix ne porte que la TPS. Entrez un prix pour l’ajouter ou un total pour la retirer. La page explique aussi quel taux mettre sur une facture de service.',
     resume: `Les Territoires du Nord-Ouest n'appliquent en ${Y} que la taxe fédérale sur les produits et services, à ${F.r(rate)}. Le tableau de l'Agence du revenu du Canada n'indique aucune taxe de vente territoriale. Sur ${F.c(500)}, cela fait ${F.c(a500.tax)} de taxe et ${F.c(a500.total)} en tout, et une facture de ${F.c(1050)} contient ${F.c(back.pre)} avant taxes. Une bonne part du travail fait ici se facture d'une province à l'autre, par des ingénieurs, des consultants et des entrepreneurs : la règle qui compte est donc celle des services. En général, elle suit l'adresse du client obtenue dans le cours normal des activités. Un consultant de Yellowknife qui facture ${F.c(fee)} à un client ontarien perçoit ${F.c(on.tax)} de TVH, alors qu'une firme de Toronto qui facture un client de Yellowknife perçoit ${F.c(nt.tax)} de TPS. Les services en personne et le travail sur un immeuble suivent le lieu des travaux, et non l'adresse de la facture.`,
     faqs: [
       { q: 'Quelle est la taxe de vente à Yellowknife ?', a: `Elle est de ${F.r(rate)}, la TPS fédérale, comme partout aux Territoires du Nord-Ouest. Le tableau des taux de l'Agence du revenu du Canada n'indique aucune taxe de vente territoriale. Un achat de ${F.c(100)} coûte ${F.c(K.add(100, 'NT').total)}. L'épicerie de base est détaxée et ne paie rien, et les fournitures exonérées, comme la plupart des loyers résidentiels d'un mois ou plus, ne portent pas de TPS.` },
@@ -74,7 +74,7 @@ ${h.mini('lieu', { t: 'Bill a client elsewhere', p: ['pr', 'mt'], d: { de: 'NT',
       { q: 'Une entreprise des Territoires du Nord-Ouest récupère-t-elle la TVH payée en Ontario ?', a: `Oui, en général. Une entreprise inscrite peut demander un crédit de taxe sur les intrants pour la TVH payée sur des achats liés à ses activités taxables : le taux plus élevé n'est donc pas un coût final. Un achat de ${F.c(1130)} en Ontario rend ${F.c(buy.itc)}. La taxe de vente provinciale payée en Colombie-Britannique, en Saskatchewan ou au Manitoba ne revient pas par ce crédit.` },
     ],
     body: (h) => `
-<h2>Quel taux mettre sur une facture de service</h2>
+<h2>TPS aux Territoires du Nord-Ouest : le taux d'une facture de service</h2>
 <p>La ${h.src('cra_place', 'page du lieu de fourniture')} distingue trois sortes de services, et une seule regarde l'adresse du client.</p>
 ${h.table(['Sorte de service', 'Ce qui décide du taux', 'Exemple, depuis Yellowknife'], [
   ['Conseil, services professionnels', 'L’adresse du client obtenue dans le cours normal des activités', `Un rapport pour un client ontarien : ${h.r(on.rate)}`],

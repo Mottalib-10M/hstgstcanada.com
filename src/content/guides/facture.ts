@@ -16,7 +16,7 @@ export default defineGuide({
     title: `GST/HST Invoice Requirements ${Y}: ${E.m(t2)} and ${E.m(t3)} Rules`,
     description: `GST/HST invoice requirements ${Y}: what a receipt must show under ${E.m(t2)}, up to ${E.m(t3)} and above, and how one missing detail costs a buyer the tax credit.`,
     h1: `GST/HST invoice requirements in ${Y}: what to show at ${E.m(t2)} and ${E.m(t3)}`,
-    intro: 'Enter a sale amount. The calculator lists the details the invoice must carry at that level and the tax included in the total.',
+    intro: 'GST/HST invoice requirements depend on the amount of the sale. Enter the amount: the calculator lists what the invoice must show and the tax included in the total.',
     resume: `What an invoice must carry depends on the total of the sale. Under ${E.m(t2)}, the supplier's name, the invoice date and the total paid or payable are enough. From ${E.m(t2)} to under ${E.m(t3)}, add an indication of the GST/HST charged, the status of any exempt or zero-rated items on a mixed invoice, and the supplier's GST/HST registration number. From ${E.m(t3)}, add the buyer's name, a brief description of the goods or services, and the terms of payment. These rules come from the Canada Revenue Agency's guide for registrants, and they matter most to the buyer: a registered business can only claim an input tax credit if it holds this evidence before claiming. For a seller, a complete invoice avoids a call from customers. On ${E.c(650)} before tax in Ontario, the invoice shows ${E.c(on.tax)} of HST and a total of ${E.c(on.total)}.`,
     faqs: [
       { q: 'Do I need a GST number on an invoice under $100?', a: `No. Under ${E.m(t2)}, the agency asks only for the supplier's name, the invoice date and the total paid or payable. The registration number becomes necessary from ${E.m(t2)}. Many businesses print it on every receipt anyway, since customers often add expenses together and it saves a request for a new copy.` },
@@ -25,7 +25,7 @@ export default defineGuide({
       { q: 'How long should I keep invoices for GST/HST?', a: `Six years from the end of the year they relate to, which the agency states in its guides, and it may ask for longer. A buyer also needs them to back an input tax credit, which can be claimed up to ${yrs} years later for most registrants. Destroying records earlier requires a written request and the agency's written approval.` },
     ],
     body: (h) => `
-<h2>The three levels</h2>
+<h2>GST/HST invoice requirements: the three levels</h2>
 <p>The ${h.src('rc4022', 'guide for registrants')} sets the levels by the total of the sale, not per item.</p>
 ${h.table(['Detail', `Under ${h.m(t2)}`, `${h.m(t2)} to under ${h.m(t3)}`, `${h.m(t3)} or more`], [
   ['Supplier’s name', 'Yes', 'Yes', 'Yes'],
@@ -57,7 +57,7 @@ ${h.mini('facture', { t: 'The level for your sale', p: ['mt', 'pr'], d: { mt: 12
     title: `Facture TPS/TVH ${Y} : mentions requises à ${F.m(t2)} et ${F.m(t3)}`,
     description: `Facture TPS/TVH ${Y} : ce qu'un reçu doit indiquer sous ${F.m(t2)}, jusqu'à ${F.m(t3)} et au-delà, le numéro d'inscription, et le crédit perdu si une mention manque.`,
     h1: `Les mentions d’une facture TPS/TVH en ${Y} : à ${F.m(t2)} et à ${F.m(t3)}`,
-    intro: 'Entrez le montant d’une vente. Le calculateur énumère les mentions requises à ce niveau et la taxe comprise dans le total.',
+    intro: 'Une facture avec TPS/TVH porte plus ou moins de mentions selon le montant. Entrez le montant de la vente : le calculateur donne les mentions requises et la taxe comprise dans le total.',
     resume: `Ce qu'une facture doit porter dépend du total de la vente. Sous ${F.m(t2)}, le nom du fournisseur, la date de la facture et le total payé ou à payer suffisent. De ${F.m(t2)} à moins de ${F.m(t3)}, il faut ajouter une indication de la TPS/TVH facturée, le statut des articles exonérés ou détaxés sur une facture mixte et le numéro d'inscription du fournisseur. À partir de ${F.m(t3)}, on ajoute le nom de l'acheteur, une brève description des biens ou services et les conditions de paiement. Ces règles viennent du guide de l'Agence du revenu du Canada pour les inscrits, et elles comptent surtout pour l'acheteur : une entreprise inscrite ne peut demander un crédit de taxe sur les intrants que si elle détient ces pièces avant sa demande. Pour le vendeur, une facture complète évite les appels de clients. Sur ${F.c(650)} avant taxes en Ontario, la facture indique ${F.c(on.tax)} de TVH et un total de ${F.c(on.total)}.`,
     faqs: [
       { q: 'Faut-il un numéro de TPS sur une facture de moins de 100 $ ?', a: `Non. Sous ${F.m(t2)}, l'agence demande seulement le nom du fournisseur, la date de la facture et le total payé ou à payer. Le numéro d'inscription devient nécessaire à partir de ${F.m(t2)}. Bien des entreprises l'impriment tout de même sur chaque reçu, car les clients additionnent souvent leurs dépenses et cela évite de demander une nouvelle copie.` },
@@ -66,7 +66,7 @@ ${h.mini('facture', { t: 'The level for your sale', p: ['mt', 'pr'], d: { mt: 12
       { q: 'Combien de temps garder ses factures pour la TPS/TVH ?', a: `Six ans après la fin de l'année à laquelle elles se rapportent, selon les guides de l'agence, qui peut demander plus. Un acheteur en a aussi besoin pour appuyer un crédit de taxe sur les intrants, qu'il peut demander jusqu'à ${yrs} ans plus tard dans la plupart des cas. Détruire ses registres plus tôt exige une demande écrite et l'accord écrit de l'agence.` },
     ],
     body: (h) => `
-<h2>Les trois niveaux</h2>
+<h2>La facture avec TPS/TVH : les trois niveaux</h2>
 <p>Le ${h.src('rc4022', 'guide pour les inscrits')} fixe les niveaux selon le total de la vente, et non par article.</p>
 ${h.table(['Mention', `Moins de ${h.m(t2)}`, `De ${h.m(t2)} à moins de ${h.m(t3)}`, `${h.m(t3)} ou plus`], [
   ['Nom du fournisseur', 'Oui', 'Oui', 'Oui'],

@@ -1,10 +1,7 @@
 {
-  "_lisezmoi": "Tous les paramètres du site vivent ici, relus sur la source officielle citée le jour de retrieved_at. Pour un changement de taux (budget fédéral du 5 novembre 2026, budget provincial) : ajouter une période datée dans provinces.<code>.periods, mettre à jour retrieved_at, relancer npm run check.",
+  "_lisezmoi": "Tous les paramètres du site vivent ici. `retrieved` d'une source = jour où elle a été lue ; sans lui, retrieved_at. Pour un changement de taux : ajouter une période datée dans provinces.<code>.periods, mettre à jour retrieved_at, relancer npm run check.",
   "year": 2026,
-  "retrieved_at": "2026-11-01",
-  "watch": {
-    "federal_budget": "2026-11-05"
-  },
+  "retrieved_at": "2026-12-13",
   "provinceNames": {
     "AB": {
       "en": "Alberta",
@@ -450,7 +447,15 @@
     "fthbAgreementBeforeYear": 2031,
     "fthbCompletedBeforeYear": 2036,
     "onNewHousingMax": 24000,
-    "onNewHousingShare": 0.75
+    "onNewHousingShare": 0.75,
+    "onNoLandMax": 16080,
+    "onFthbMax": 80000,
+    "onEnhMax": 80000,
+    "onEnhFullUpTo": 1500000,
+    "onEnhNoneFrom": 1850000,
+    "onEnhFrom": "2026-04-01",
+    "onEnhTo": "2027-03-31",
+    "onhapMax": 50000
   },
   "sources": {
     "cra_rates": {
@@ -475,7 +480,8 @@
         "fr": "Agence du revenu du Canada : quand s'inscrire et percevoir la TPS/TVH",
         "en": "Canada Revenue Agency: when to register for and start charging the GST/HST"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html",
+      "retrieved": "2026-11-01"
     },
     "rc4058": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/rc4058/methode-rapide-comptabilite-tps-tvh.html",
@@ -499,7 +505,8 @@
         "fr": "Agence du revenu du Canada : crédits de taxe sur les intrants",
         "en": "Canada Revenue Agency: input tax credits"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html",
+      "retrieved": "2026-11-01"
     },
     "cra_itc_methods": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/calculer-preparer-declarer/credits-taxe-intrants/calculer-methodes.html",
@@ -507,7 +514,8 @@
         "fr": "Agence du revenu du Canada : méthodes de calcul des CTI, repas compris",
         "en": "Canada Revenue Agency: methods to calculate ITCs, meals included"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit/calculate-methods.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit/calculate-methods.html",
+      "retrieved": "2026-11-01"
     },
     "cra_type": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/facture-percevoir-type-fourniture.html",
@@ -515,7 +523,8 @@
         "fr": "Agence du revenu du Canada : type de fourniture (taxable, détaxée, exonérée)",
         "en": "Canada Revenue Agency: type of supply (taxable, zero-rated, exempt)"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-type-supply.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-type-supply.html",
+      "retrieved": "2026-11-01"
     },
     "cra_deadlines": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/produire-declaration-tps-tvh/exigences-dates-limites-matiere-declaration.html",
@@ -523,7 +532,8 @@
         "fr": "Agence du revenu du Canada : exigences de déclaration et dates limites",
         "en": "Canada Revenue Agency: reporting requirements and deadlines"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/reporting-requirements-deadlines.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/reporting-requirements-deadlines.html",
+      "retrieved": "2026-11-01"
     },
     "gi063": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/gi-063/remboursement-point-vente-produits-enfants.html",
@@ -531,7 +541,8 @@
         "fr": "Info-fiche GI-063 : remboursement au point de vente, produits pour enfants",
         "en": "Info Sheet GI-063: point-of-sale rebate on children's goods"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-063/point-sale-rebate-on-childrens-goods.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-063/point-sale-rebate-on-childrens-goods.html",
+      "retrieved": "2026-11-01"
     },
     "gi064": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/gi-064/taxe-vente-harmonisee-ontario-remboursement-point-vente-aliments-boissons-prepares.html",
@@ -539,7 +550,8 @@
         "fr": "Info-fiche GI-064 : Ontario, aliments et boissons préparés",
         "en": "Info Sheet GI-064: Ontario point-of-sale rebate on prepared food and beverages"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-064/harmonized-sales-tax-ontario-point-sale-rebate-on-prepared-food-beverages.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-064/harmonized-sales-tax-ontario-point-sale-rebate-on-prepared-food-beverages.html",
+      "retrieved": "2026-11-01"
     },
     "gi065": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/gi-065/remboursement-point-vente-livres.html",
@@ -547,7 +559,8 @@
         "fr": "Info-fiche GI-065 : remboursement au point de vente sur les livres",
         "en": "Info Sheet GI-065: point-of-sale rebate on books"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-065/point-sale-rebate-on-books.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/gi-065/point-sale-rebate-on-books.html",
+      "retrieved": "2026-11-01"
     },
     "notice342": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/notice342.html",
@@ -555,7 +568,8 @@
         "fr": "Avis 342 : baisse de la TVH en Nouvelle-Écosse",
         "en": "Notice 342: Nova Scotia HST decrease"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/notice342.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/notice342.html",
+      "retrieved": "2026-11-01"
     },
     "cra_digital": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/impot/entreprises/sujets/tps-tvh-entreprises/economie-numerique.html",
@@ -563,7 +577,8 @@
         "fr": "Agence du revenu du Canada : TPS/TVH et économie numérique",
         "en": "Canada Revenue Agency: GST/HST for digital-economy businesses"
       },
-      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy.html"
+      "url_en": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/digital-economy.html",
+      "retrieved": "2026-11-01"
     },
     "cra_fthb": {
       "url": "https://www.canada.ca/fr/agence-revenu/services/formulaires-publications/publications/19-3-10/remboursement-tps-tvh-pour-acheteurs-premiere-habitation.html",
@@ -587,7 +602,8 @@
         "fr": "Revenu Québec : historique des taux de TPS et de TVQ",
         "en": "Revenu Québec: tables of GST and QST rates"
       },
-      "url_en": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/basic-rules-for-applying-the-gsthst-and-qst/tables-of-gst-and-qst-rates/"
+      "url_en": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/basic-rules-for-applying-the-gsthst-and-qst/tables-of-gst-and-qst-rates/",
+      "retrieved": "2026-11-01"
     },
     "rq_calc": {
       "url": "https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/perception-de-la-tps-et-de-la-tvq/calcul-des-taxes/",
@@ -595,7 +611,8 @@
         "fr": "Revenu Québec : calcul des taxes",
         "en": "Revenu Québec: calculating the taxes"
       },
-      "url_en": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/"
+      "url_en": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/collecting-gst-and-qst/calculating-the-taxes/",
+      "retrieved": "2026-11-01"
     },
     "rq_quick": {
       "url": "https://www.revenuquebec.ca/fr/entreprises/taxes/tpstvh-et-tvq/declaration-de-la-tps-et-de-la-tvq/methode-rapide-de-calcul-des-montants-de-la-tps-et-de-la-tvq-a-remettre/",
@@ -603,35 +620,32 @@
         "fr": "Revenu Québec : méthode rapide de calcul de la TPS et de la TVQ",
         "en": "Revenu Québec: Quick Method of Accounting (GST and QST)"
       },
-      "url_en": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/reporting-gsthst-and-qst/the-quick-method-of-accounting-for-calculating-gst-and-qst-remittances/"
+      "url_en": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/reporting-gsthst-and-qst/the-quick-method-of-accounting-for-calculating-gst-and-qst-remittances/",
+      "retrieved": "2026-11-01"
     },
     "rq_books": {
       "url": "https://www.revenuquebec.ca/en/citizens/consumption-taxes/taxable-zero-rated-or-tax-exempt-goods-and-services/gst-and-qst/other-situations/books/printed-books/",
       "label": {
         "fr": "Revenu Québec : livres imprimés (page anglaise)",
         "en": "Revenu Québec: printed books"
-      }
-    },
-    "rq_zero2026": {
-      "url": "https://www.revenuquebec.ca/en/press-room/tax-news/details/2026-05-27/zero-rating-of-certain-products-for-qst-purposes/",
-      "label": {
-        "fr": "Revenu Québec : détaxation de certains produits, 2026 (page anglaise)",
-        "en": "Revenu Québec: zero-rating of certain products for QST purposes, 2026"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "bc_pst": {
       "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst",
       "label": {
         "fr": "Colombie-Britannique : taxe de vente provinciale (en anglais)",
         "en": "British Columbia: provincial sales tax (PST)"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "bc_exempt": {
       "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/exemptions",
       "label": {
         "fr": "Colombie-Britannique : exemptions de TVP (en anglais)",
         "en": "British Columbia: PST exemptions"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "bc_updates": {
       "url": "https://www2.gov.bc.ca/gov/content/taxes/tax-updates/updates-taxes-tax-credits/sales-taxes-updates",
@@ -645,14 +659,16 @@
       "label": {
         "fr": "Colombie-Britannique : pause de l'élargissement de la TVP, 18 septembre 2026 (en anglais)",
         "en": "British Columbia: PST expansion paused, September 18, 2026"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "bc_guide": {
       "url": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst/publications/small-business-guide",
       "label": {
         "fr": "Colombie-Britannique : guide de la TVP pour petites entreprises (en anglais)",
         "en": "British Columbia: small business guide to PST"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "sk_pst": {
       "url": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax",
@@ -666,7 +682,8 @@
       "label": {
         "fr": "Saskatchewan : changements fiscaux, budget 2017 (en anglais)",
         "en": "Saskatchewan: tax changes, 2017 budget backgrounder"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "mb_rst": {
       "url": "https://www.gov.mb.ca/finance/taxation/taxes/retail.html",
@@ -680,35 +697,40 @@
       "label": {
         "fr": "Manitoba : bulletin RST 030, biens et services taxables ou exonérés (en anglais)",
         "en": "Manitoba: Bulletin RST 030, taxable and exempt goods and services"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "mb_001": {
       "url": "https://www.gov.mb.ca/finance/taxation/pubs/bulletins/001.pdf",
       "label": {
         "fr": "Manitoba : bulletin 001, vêtements et chaussures (en anglais)",
         "en": "Manitoba: Bulletin 001, clothing and footwear"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "mb_2601": {
       "url": "https://www.gov.mb.ca/finance/taxation/pubs/bulletins/noticerst2601.pdf",
       "label": {
         "fr": "Manitoba : avis RST 26-01, exemption élargie sur les aliments (en anglais)",
         "en": "Manitoba: Notice RST 26-01, expanded food and beverage exemption"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "mb_1901": {
       "url": "https://www.gov.mb.ca/finance/taxation/pubs/bulletins/noticerst1901.pdf",
       "label": {
         "fr": "Manitoba : avis RST 19-01, baisse du taux de 2019 (en anglais)",
         "en": "Manitoba: Notice RST 19-01, 2019 rate reduction"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "mb_2013": {
       "url": "https://www.gov.mb.ca/finance/budgets/pubs/bulletins/2013budget.pdf",
       "label": {
         "fr": "Manitoba : bulletin 113, changements fiscaux de 2013 (en anglais)",
         "en": "Manitoba: Bulletin 113, 2013 taxation changes"
-      }
+      },
+      "retrieved": "2026-11-01"
     },
     "on_pos": {
       "url": "https://www.ontario.ca/fr/document/taxe-de-vente-harmonisee-tvh/tvh-remises-au-point-de-vente-de-lontario",
@@ -716,7 +738,8 @@
         "fr": "Ontario : remises de TVH au point de vente",
         "en": "Ontario: HST point-of-sale rebates"
       },
-      "url_en": "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-point-sale-rebates"
+      "url_en": "https://www.ontario.ca/document/harmonized-sales-tax-hst/hst-ontario-point-sale-rebates",
+      "retrieved": "2026-11-01"
     },
     "budget2026": {
       "url": "https://budget.canada.ca/2026/report-rapport/tm-mf-fr.html",
@@ -725,11 +748,55 @@
         "en": "Federal Budget 2026: tax measures (November 5, 2026)"
       },
       "url_en": "https://budget.canada.ca/2026/report-rapport/tm-mf-en.html"
+    },
+    "qc_zero": {
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-4.pdf",
+      "url_en": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2026-4.pdf",
+      "label": {
+        "fr": "Finances Québec : bulletin 2026-4, détaxation de certains produits",
+        "en": "Finances Québec: Information Bulletin 2026-4, zero-rating of certain products"
+      },
+      "published": "2026-05-25"
+    },
+    "qc_zero_end": {
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/FR/BULFR_2026-8.pdf",
+      "url_en": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2026-8.pdf",
+      "label": {
+        "fr": "Finances Québec : bulletin 2026-8, fin de la détaxation le 15 février 2027",
+        "en": "Finances Québec: Information Bulletin 2026-8, end of the zero-rating on February 15, 2027"
+      },
+      "published": "2026-12-07"
+    },
+    "qc_update": {
+      "url": "https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/documents/AUTFR_lepointDec2026.pdf",
+      "label": {
+        "fr": "Finances Québec : Le point sur la situation économique et financière, décembre 2026",
+        "en": "Finances Québec: economic and financial update, December 2026 (in French)"
+      },
+      "published": "2026-12-10"
     }
   },
   "ab": {
     "tourismLevy": 0.06,
     "tourismLevyBefore": 0.04,
     "url": "https://www.alberta.ca/tourism-levy"
+  },
+  "budget": "2026-11-05",
+  "qcZeroRating": {
+    "from": "2026-07-15",
+    "lastDay": "2027-02-14",
+    "backOn": "2027-02-15"
+  },
+  "exemple": {
+    "description": {
+      "en": "Example: $100 in Ontario",
+      "fr": "Exemple : 100 $ en Ontario"
+    },
+    "valeurs": {
+      "mt": 100,
+      "pr": "ON",
+      "mo": "add",
+      "ar": "standard"
+    }
   }
 }

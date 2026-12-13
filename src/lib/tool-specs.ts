@@ -65,7 +65,7 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
     inputs: [
       { kind: 'choice', id: 'mo', label: T(l, 'Que voulez-vous faire ?', 'What do you need?'), def: 'add', options: [{ value: 'add', label: T(l, 'Ajouter', 'Add tax') }, { value: 'remove', label: T(l, 'Enlever', 'Remove tax') }] },
       amountField(l, 100, 'mt', T(l, 'Montant', 'Amount'), T(l, 'Prix avant taxes pour ajouter, total payé pour enlever', 'Pre-tax price to add, total paid to remove')),
-      provField(l, 'ON'),
+      { ...provField(l, 'ON'), choisir: T(l, 'Choisissez la province', 'Choose the province'), rapides: ['ON', 'QC', 'BC', 'AB', 'NS', 'MB'] } as Input,
       { kind: 'select', id: 'ar', label: T(l, 'Ce que c’est', 'What it is'), def: 'standard', options: itemOpts(l) },
       { kind: 'select', id: 'pe', label: T(l, 'Taux à la date de la facture', 'Rate on the invoice date'), def: '', options: periodOpts(l), wide: true },
     ],
@@ -91,6 +91,7 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
         sub: r === 0 ? T(l, `Aucune taxe ${provIn(p, l)}`, `No tax ${provIn(p, l)}`) : `${rate(r, l)} ${T(l, 'de taxes', 'tax')} ${provIn(p, l)} · ${taxName(p, LT(l))}`,
         rows,
         note: ruleNote(b.rule, item, p, l, b.exact),
+        next: mode === 'remove' ? T(l, 'Comparez ces montants aux lignes de taxe de votre reçu.', 'Compare these amounts with the tax lines on your receipt.') : T(l, 'Si le reçu montre autre chose, vérifiez la date et le type d’article.', 'If the receipt shows something else, check the date and the type of item.'),
       } as ReturnType<ToolSpec['run']>;
       if (arg?.tb) {
         out.table = {
@@ -165,10 +166,11 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
         single: T(l, `Vous cessez de l’être à la vente qui fait dépasser le seuil : cette vente porte déjà la taxe. Inscription dans les ${P.smallSupplier.registerDays} jours.`, `You stop at the sale that takes you over: that sale already carries the tax. Register within ${P.smallSupplier.registerDays} days.`),
       }[q.status];
       return {
-        label: T(l, 'Votre situation', 'Your status'), value: q.status === 'small' ? whole(q.room, l) : whole(q.over, l),
-        sub: `${msg}. ${q.status === 'small' ? T(l, 'Marge avant le seuil.', 'Room before the threshold.') : T(l, 'Montant au-dessus du seuil.', 'Amount over the threshold.')}`,
+        label: q.status === 'small' ? T(l, 'Marge avant le seuil', 'Room before the threshold') : T(l, 'Au-dessus du seuil', 'Over the threshold by'), value: q.status === 'small' ? whole(q.room, l) : whole(q.over, l),
+        reponse: msg, ton: q.status === 'small' ? 'favorable' : 'attention',
         rows: [[T(l, 'Ventes taxables, quatre trimestres', 'Taxable sales, four quarters'), whole(q.sum, l), q.sum], [T(l, 'Seuil', 'Threshold'), whole(th, l), th]],
         note: what,
+        next: q.status === 'small' ? T(l, 'Refaites le test à la fin de chaque trimestre civil.', 'Run the test again at the end of each calendar quarter.') : T(l, 'Inscrivez-vous auprès de l’ARC, ou de Revenu Québec si vous êtes au Québec.', 'Register with the CRA, or with Revenu Québec if you are in Quebec.'),
       };
     },
   }),
@@ -266,7 +268,7 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
       const add = removeTax(mt, p);
       const yes = T(l, 'Requis', 'Required'), no = T(l, 'Pas exigé', 'Not required');
       return {
-        label: T(l, 'Mentions à porter', 'Details required'), value: `${{ 1: 3, 2: 6, 3: 9 }[tier]}`,
+        label: T(l, 'Pour ce montant, la facture doit porter', 'For this amount, the invoice must show'), value: tier === 1 ? T(l, 'les mentions de base', 'the basic details') : tier === 2 ? T(l, 'la taxe et votre numéro', 'the tax and your number') : T(l, 'toutes les mentions', 'every detail'),
         sub: tier === 1 ? T(l, `Moins de ${whole(P.invoice.tier2, l)}`, `Under ${whole(P.invoice.tier2, l)}`) : tier === 2 ? T(l, `De ${whole(P.invoice.tier2, l)} à moins de ${whole(P.invoice.tier3, l)}`, `${whole(P.invoice.tier2, l)} to under ${whole(P.invoice.tier3, l)}`) : T(l, `${whole(P.invoice.tier3, l)} ou plus`, `${whole(P.invoice.tier3, l)} or more`),
         rows: [
           [T(l, 'Nom du vendeur, date, total', 'Seller name, date, total'), yes],
@@ -322,6 +324,14 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
     },
   }),
 };
+
+/** Ce que suppose l'exemple : le montant et la province affichés (« Example: $1,000, Nova Scotia »). */
+export function suppose(spec: ToolSpec, v: V, l: Lang): string | undefined {
+  const mt = spec.inputs.find((i) => i.id === 'mt'), pr = spec.inputs.find((i) => i.id === 'pr');
+  const bouts = [mt && `${whole2(n(v, 'mt'), l)}`, pr && PN[s(v, 'pr') as Prov]?.[l]].filter(Boolean);
+  return bouts.length ? `${T(l, 'Exemple\u00a0: ', 'Example: ')}${bouts.join(', ')}` : undefined;
+}
+const whole2 = (x: number, l: Lang) => (Number.isInteger(x) ? whole(x, l) : money(x, l));
 
 export function getTool(kind: string, lang: Lang, arg?: Args): ToolSpec {
   const f = SPECS[kind];

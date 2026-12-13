@@ -37,9 +37,7 @@ const back = K.remove(113, 'ON');
     <p>Le moteur passe des tests automatiques à chaque construction, dont chaque taux de part et d'autre de sa date de changement, un aller-retour dans chaque province et les principaux seuils publiés à la limite, à un cent près. Chaque chiffre du texte vient du même fichier que les calculateurs : le texte et le résultat ne peuvent pas se contredire.</p>
     <h2>Ce qui reste à confirmer</h2>
     <ul>
-      <li>Le budget fédéral est annoncé pour le {F.day(P.watch.federal_budget)}. S'il change une règle de la TPS, le tableau des taux et les pages concernées seront mis à jour et datés.</li>
-      <li>Les pages de Revenu Québec refusent la lecture automatique : les chiffres ont été lus à partir de ses pages publiées, par les résultats de recherche, et sont à relire à la main à chaque mise à jour.</li>
-      <li>La réduction du remboursement pour habitations neuves vient du formulaire de l'agence et de la loi fédérale, pas du texte de la page web.</li>
+      <li>Le site de Revenu Québec refuse la lecture automatique, et nous ne contournons pas ce refus. Le taux de TVQ de {F.r(K.cur('QC').prov)} est confirmé par un <Fragment set:html={s('qc_zero', 'bulletin de Finances Québec')} /> de mai 2026. Nous n'avons pas pu lire ces points sur les pages de Revenu Québec : les taux de TVQ de la méthode rapide ({F.r(P.quick.qst.goods)} et {F.r(P.quick.qst.services)}), son plafond de {F.m(P.quick.qst.maxRevenue)} et sa base de {F.m(P.quick.qst.creditBase)}, les taux en une ou deux étapes pour les caisses, et la règle des livres imprimés. Vérifiez-les là-bas avant de vous y fier.</li>
       <li>Livres imprimés : les avis de l'agence datent de 2014, avant des changements de taux provinciaux.</li>
       <li>Le Québec n'a pas d'exemption générale de TVQ pour les vêtements d'enfants, ce que nous déduisons de son absence des listes de Revenu Québec et non d'une mention explicite.</li>
     </ul>
