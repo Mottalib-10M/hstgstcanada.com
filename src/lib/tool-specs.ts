@@ -64,9 +64,9 @@ export const SPECS: Record<string, (l: Lang, arg?: Args) => ToolSpec> = {
   taxe: (l, arg) => ({
     inputs: [
       { kind: 'choice', id: 'mo', label: T(l, 'Que voulez-vous faire ?', 'What do you need?'), def: 'add', options: [{ value: 'add', label: T(l, 'Ajouter', 'Add tax') }, { value: 'remove', label: T(l, 'Enlever', 'Remove tax') }] },
-      amountField(l, 100, 'mt', T(l, 'Montant', 'Amount'), T(l, 'Prix avant taxes pour ajouter, total payé pour enlever', 'Pre-tax price to add, total paid to remove')),
+      { ...amountField(l, 100), labelDe: (v) => (v.mo === 'remove' ? T(l, 'Total payé, taxes comprises', 'Total paid, tax included') : T(l, 'Prix avant taxes', 'Price before tax')) } as Input,
       { ...provField(l, 'ON'), choisir: T(l, 'Choisissez la province', 'Choose the province'), rapides: ['ON', 'QC', 'BC', 'AB', 'NS', 'MB'] } as Input,
-      { kind: 'select', id: 'ar', label: T(l, 'Ce que c’est', 'What it is'), def: 'standard', options: itemOpts(l) },
+      { kind: 'select', id: 'ar', label: T(l, 'Ce que vous achetez', 'What you bought'), def: 'standard', options: itemOpts(l) },
       { kind: 'select', id: 'pe', label: T(l, 'Taux à la date de la facture', 'Rate on the invoice date'), def: '', options: periodOpts(l), wide: true },
     ],
     run: (v) => {

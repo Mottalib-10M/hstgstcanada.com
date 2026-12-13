@@ -50,7 +50,7 @@ export default function SpecTool({ kind, lang, arg, methodHref, idPrefix = 't' }
     const id = `${idPrefix}-${i.id}`, cls = i.wide ? 'sm:col-span-2' : '';
     if (i.kind === 'choice') return <div key={i.id} className={`grid grid-rows-subgrid row-span-3 ${cls}`}><Choice id={id} label={i.label} value={String(rv[i.id])} options={i.options} onChange={set(i.id)} /></div>;
     if (i.kind === 'select') return <SelectField key={i.id} id={id} label={i.label} value={i === attente ? '' : String(rv[i.id])} onChange={set(i.id)} options={i === attente ? [{ value: '', label: i.choisir! }, ...optsOf(i, rv)] : optsOf(i, rv)} help={i.help} className={cls} />;
-    return <NumberField key={i.id} id={id} label={i.label} value={Number(rv[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} className={cls} lang={lang} />;
+    return <NumberField key={i.id} id={id} label={i.labelDe?.(rv) ?? i.label} value={Number(rv[i.id])} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} help={i.help} className={cls} lang={lang} />;
   };
   const main = spec.inputs.filter((i) => !i.adv && !(attente && i.kind === 'select' && typeof i.options === 'function')), adv = spec.inputs.filter((i) => i.adv);
   const form = (

@@ -158,3 +158,6 @@ main td[data-long] { text-align: left; }
 :where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
 /* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
 .grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+/* Mini-simulateur dans un texte : les marges des paragraphes (.prose p) ne s'y appliquent pas. */
+.prose .rechner-mini p:not([data-exemple], [data-ensuite]) { margin-block: 0; }
+.prose .rechner-mini form { margin-top: 0; }
