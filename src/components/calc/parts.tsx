@@ -1,4 +1,5 @@
 /** Pièces propres aux simulateurs du site : choix, lien de partage (cadre, chiffre clé et lignes : kit.tsx). */
+import { lienPartage } from '../../lib/url-state';
 import { useState } from 'react';
 
 /** Deux à quatre options qui remplissent tout le cadre (RECETTE §10.3). */
@@ -18,7 +19,7 @@ export function Choice<T extends string>({ id, label, value, options, onChange }
 
 export function ShareRow({ methodHref, labels }: { methodHref?: string; labels: { copyLink: string; copied: string; print: string; howComputed: string } }) {
   const [copied, setCopied] = useState(false);
-  const copy = () => { try { navigator.clipboard?.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* pas de presse-papiers */ } };
+  const copy = () => { try { navigator.clipboard?.writeText(lienPartage()); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* pas de presse-papiers */ } };
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-navy-700">
       <button type="button" onClick={copy} className="underline hover:text-navy-900">{copied ? labels.copied : labels.copyLink}</button>
